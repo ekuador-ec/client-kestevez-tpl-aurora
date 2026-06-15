@@ -81,6 +81,17 @@
       "category": "Industry",
       "featured": true,
       "image": "/images/blog/example-post.jpg"
+    },
+    {
+      "id": 2,
+      "slug": "example-post-2",
+      "title": "Example Blog Post: Future of Trade",
+      "excerpt": "Another short summary of the second blog post to ensure the hero section renders correctly.",
+      "date": "2024-02-15",
+      "readTime": "4 min",
+      "category": "Logistics",
+      "featured": false,
+      "image": "/images/blog/example-post-2.jpg"
     }
   ],
   "contact": {
