@@ -1,0 +1,127 @@
+{
+  "personal": {
+    "name": "John Doe",
+    "age": 30,
+    "location": "City, Country",
+    "title": "Professional Title",
+    "phone": "+1 234 567 8900",
+    "email": "johndoe@email.com",
+    "whatsapp": "12345678900",
+    "yearsExperience": 5,
+    "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "heroStatement": "Empowering Businesses through Innovation and Strategy",
+    "profileImage": "/images/profile.webp"
+  },
+  "social": {
+    "linkedin": "https://linkedin.com/in/johndoe",
+    "twitter": "https://twitter.com/johndoe",
+    "instagram": "https://instagram.com/johndoe",
+    "facebook": "https://facebook.com/johndoe"
+  },
+  "experience": [
+    {
+      "id": 1,
+      "company": "Company A",
+      "position": "Senior Role",
+      "period": "2020 - Present",
+      "description": "Led team of professionals to achieve key metrics and deliver projects on time.",
+      "achievements": [
+        "Increased revenue by 20%",
+        "Implemented new CRM system",
+        "Reduced costs by 15%"
+      ]
+    },
+    {
+      "id": 2,
+      "company": "Company B",
+      "position": "Mid-level Role",
+      "period": "2017 - 2020",
+      "description": "Managed daily operations and coordinated with cross-functional teams.",
+      "achievements": [
+        "Handled 50+ clients per month",
+        "Developed new onboarding process",
+        "Created performance tracking dashboard"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Core Skills",
+      "items": ["Skill 1", "Skill 2", "Skill 3", "Skill 4", "Skill 5"]
+    },
+    {
+      "category": "Tools",
+      "items": ["Tool A", "Tool B", "Tool C", "Tool D"]
+    },
+    {
+      "category": "Languages",
+      "items": ["English (Native)", "Spanish (Intermediate)"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor's Degree in Field",
+      "institution": "University Name",
+      "year": "2017",
+      "additional": "Graduated with Honors"
+    }
+  ],
+  "blog": {
+    "title": "Professional Insights",
+    "description": "Articles about industry trends, professional advice, and insights."
+  },
+  "blogPosts": [
+    {
+      "id": 1,
+      "slug": "example-post-1",
+      "title": "Example Blog Post: Trends in 2024",
+      "excerpt": "A short summary of the blog post content to entice readers to click and read the full article.",
+      "date": "2024-01-01",
+      "readTime": "5 min",
+      "category": "Industry",
+      "featured": true,
+      "image": "/images/blog/example-post.jpg"
+    }
+  ],
+  "contact": {
+    "headline": "Need help with your next project?",
+    "subheadline": "Contact me and let's discuss how we can work together.",
+    "formTitle": "Send a Message",
+    "formDescription": "Fill out the form and I will get back to you as soon as possible.",
+    "whatsappCta": "Message me on WhatsApp",
+    "alternativeContact": "Or reach out directly:"
+  },
+  "footer": {
+    "copyright": "© 2024 John Doe. All rights reserved.",
+    "designedBy": "Designed and developed by",
+    "designerUrl": "https://example.com",
+    "designerName": "Example Designer"
+  },
+  "site": {
+    "name": "John Doe - Professional Portfolio",
+    "description": "Professional Portfolio and Blog",
+    "url": "https://johndoe.com"
+  },
+  "whatsappWidget": {
+    "position": "right",
+    "headerTitle": "Start a Conversation",
+    "headerSubtitle": "Click on one of our representatives to chat via WhatsApp",
+    "responseTimeText": "The team usually replies in a few minutes",
+    "channels": [
+      {
+        "id": "chat-with-me",
+        "name": "John Doe",
+        "description": "Let's discuss your project or any questions you have.",
+        "phone": "12345678900",
+        "avatar": "/images/profile.webp",
+        "message": "Hi John! 👋 I wanted to ask about...",
+        "schedule": {
+          "timezone": "America/New_York",
+          "weekdays": { "start": "09:00", "end": "17:00" },
+          "saturday": null,
+          "sunday": null
+        }
+      }
+    ]
+  }
+}
