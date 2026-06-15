@@ -1,0 +1,504 @@
+---
+import personaData from '@/data/persona.json';
+
+const { personal, education } = personaData;
+
+const highlights = [
+  {
+    icon: 'truck',
+    title: 'Logística Internacional',
+    description: 'Gestión integral de operaciones logísticas nacionales e internacionales'
+  },
+  {
+    icon: 'file-text',
+    title: 'Procesos Aduaneros',
+    description: 'Especialista en trámites de importación, exportación y regímenes aduaneros'
+  },
+  {
+    icon: 'briefcase',
+    title: 'Gestión de Proveedores',
+    description: 'Negociación y administración efectiva de relaciones con proveedores'
+  },
+  {
+    icon: 'stats',
+    title: 'KPIs y Reportes',
+    description: 'Análisis de indicadores clave y generación de reportes estratégicos'
+  }
+];
+---
+
+<section class="about section" id="sobre-mi">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-label">Conóceme</span>
+      <h2 class="section-title">Sobre Mí</h2>
+      <p class="section-subtitle">
+        Descubre más sobre mi trayectoria profesional y pasión por el Comercio Exterior
+      </p>
+    </div>
+
+    <div class="about-content">
+      <!-- Left Column - Image & Quick Info -->
+      <div class="about-visual">
+        <div class="about-image-wrapper">
+          <div class="about-image">
+            <img src="/images/about_me.webp" alt={personal.name} class="about-photo" />
+          </div>
+          <div class="experience-badge">
+            <span class="badge-number">{personal.yearsExperience}+</span>
+            <span class="badge-text">Años de<br/>Experiencia</span>
+          </div>
+        </div>
+        
+        <!-- Location Badge -->
+        <div class="location-badge">
+          <svg class="location-icon">
+            <use href="#icon-location" />
+          </svg>
+          <span>{personal.location}</span>
+        </div>
+      </div>
+
+      <!-- Right Column - Content -->
+      <div class="about-text">
+        <h3 class="about-heading">
+          {personal.title}
+        </h3>
+        
+        <p class="about-description">
+          {personal.about}
+        </p>
+
+        <!-- Quick Info Grid -->
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Edad</span>
+            <span class="info-value">{personal.age} años</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Ubicación</span>
+            <span class="info-value">{personal.location}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Experiencia</span>
+            <span class="info-value">{personal.yearsExperience}+ años</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Teléfono</span>
+            <span class="info-value">{personal.phone}</span>
+          </div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="highlights-grid">
+          {highlights.map((item, index) => (
+            <div class="highlight-card">
+              <div class:list={['highlight-icon', index % 2 === 0 ? 'blue-theme' : 'green-theme']}>
+                <svg class="highlight-svg">
+                  <use href={`#icon-${item.icon}`} />
+                </svg>
+              </div>
+              <div class="highlight-content">
+                <h4 class="highlight-title">{item.title}</h4>
+                <p class="highlight-description">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- CTA -->
+        <div class="about-cta">
+          <a href="/contacto" class="btn btn-primary">
+            <svg class="btn-icon">
+              <use href="#icon-send" />
+            </svg>
+            Trabaja conmigo
+          </a>
+          <a href="/#experiencia" class="btn btn-secondary">
+            Ver experiencia
+            <svg class="btn-icon">
+              <use href="#icon-arrow-right" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education Section -->
+    <div class="education-section">
+      <h3 class="education-title">
+        <svg class="title-icon">
+          <use href="#icon-book" />
+        </svg>
+        Formación Académica
+      </h3>
+      <div class="education-grid">
+        {education.map((edu, index) => (
+          <div class="education-card">
+            <div class:list={['education-year', index % 2 === 0 ? 'blue-theme' : 'green-theme']}>{edu.year}</div>
+            <div class="education-content">
+              <h4 class="education-degree">{edu.degree}</h4>
+              <p class="education-institution">{edu.institution}</p>
+              {edu.additional && (
+                <span class:list={['education-additional', index % 2 === 0 ? 'blue-theme' : 'green-theme']}>{edu.additional}</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Content Layout */
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    margin-bottom: var(--space-20);
+  }
+
+  @media (min-width: 1024px) {
+    .about-content {
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--space-16);
+    }
+  }
+
+  /* Visual Column */
+  .about-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-image {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    background: linear-gradient(135deg, var(--color-primary-100) 0%, var(--color-secondary-100) 100%);
+    border-radius: var(--radius-3xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+  }
+
+  .about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-icon {
+    width: 100px;
+    height: 100px;
+    color: var(--color-primary-300);
+  }
+
+  .experience-badge {
+    position: absolute;
+    bottom: var(--space-6);
+    right: calc(-1 * var(--space-4));
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 767px) {
+    .experience-badge {
+      right: var(--space-2);
+      bottom: var(--space-4);
+      padding: var(--space-3);
+    }
+  }
+
+  .badge-number {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--color-primary-500);
+    line-height: 1;
+  }
+
+  .badge-text {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  .location-badge {
+    position: absolute;
+    top: var(--space-6);
+    left: calc(-1 * var(--space-4));
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-md);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 767px) {
+    .location-badge {
+      left: 0;
+      top: var(--space-4);
+    }
+  }
+
+  .location-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary-500);
+  }
+
+  /* Text Column */
+  .about-heading {
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    font-weight: var(--font-medium);
+    color: var(--color-primary-600);
+    margin-bottom: var(--space-4);
+  }
+
+  .about-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  /* Info Grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-8);
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .info-label {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wider);
+  }
+
+  .info-value {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+  }
+
+  /* Highlights Grid */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  @media (min-width: 640px) {
+    .highlights-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .highlight-card {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    transition: all var(--transition-base);
+  }
+
+  .highlight-card:hover {
+    border-color: var(--color-primary-300);
+    box-shadow: var(--shadow-soft-sm);
+    transform: translateY(-2px);
+  }
+
+  .highlight-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+  }
+
+  .highlight-icon.blue-theme {
+    background-color: var(--bg-primary-tint);
+  }
+  .highlight-icon.blue-theme .highlight-svg {
+    color: var(--color-primary-600);
+  }
+
+  .highlight-icon.green-theme {
+    background-color: var(--bg-accent-tint);
+  }
+  .highlight-icon.green-theme .highlight-svg {
+    color: var(--color-accent-700);
+  }
+
+  .highlight-svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .highlight-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .highlight-description {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: var(--leading-snug);
+    margin: 0;
+  }
+
+  /* CTA */
+  .about-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .btn-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Education Section */
+  .education-section {
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--border-medium);
+  }
+
+  .education-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-8);
+  }
+
+  .title-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--color-primary-500);
+  }
+
+  .education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .education-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .education-card {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-light);
+    transition: all var(--transition-base);
+  }
+
+  .education-card:hover {
+    border-color: var(--color-primary-300);
+    box-shadow: var(--shadow-soft-sm);
+  }
+
+  .education-year {
+    flex-shrink: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .education-year.blue-theme {
+    background-color: var(--bg-primary-tint);
+    color: var(--color-primary-600);
+  }
+
+  .education-year.green-theme {
+    background-color: var(--bg-accent-tint);
+    color: var(--color-accent-700);
+  }
+
+  .education-degree {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .education-institution {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+  }
+
+  .education-additional {
+    display: inline-block;
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+
+  .education-additional.blue-theme {
+    color: var(--color-primary-700);
+    background-color: var(--bg-primary-tint);
+  }
+
+  .education-additional.green-theme {
+    color: var(--color-accent-700);
+    background-color: var(--bg-accent-tint);
+  }
+</style>

@@ -1,0 +1,505 @@
+---
+import personaData from '@/data/persona.json';
+
+const { personal, social, blogPosts } = personaData;
+const latestPost = blogPosts[0];
+const secondLatestPost = blogPosts[1];
+---
+
+<section class="hero-bento">
+  <div class="container">
+    <div class="bento-grid">
+      
+      <!-- 1. Main Intro Card -->
+      <article class="bento-card bento-main">
+        <!-- <span class="hero-label animate-fade-in-up">
+          <svg class="label-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          Comercio Exterior y Negocios Internacionales
+        </span> -->
+        
+        <h1 class="hero-title animate-fade-in-up delay-100">
+          Domina el Comercio Exterior y <span class="highlight">los Procesos Aduaneros</span>
+        </h1>
+        
+        <p class="hero-description animate-fade-in-up delay-200">
+          Accede a análisis, guías y contenido especializado sobre importación, exportación, normativa aduanera y logística internacional. Información práctica para profesionales, empresas y emprendedores.
+        </p>
+
+        <div class="hero-cta animate-fade-in-up delay-300">
+          <a href="/blog" class="btn btn-primary btn-lg">
+            Explorar contenido
+            <svg class="btn-icon"><use href="#icon-open-book" /></svg>
+          </a>
+          <a href="/contacto" class="btn btn-secondary btn-lg">
+            Trabajemos juntos
+            <svg class="btn-icon"><use href="#icon-send-email" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Profile / Availability Card -->
+      <article class="bento-card bento-profile animate-fade-in-up delay-100">
+        <img src={personal.profileImage} alt={personal.name} class="profile-bg-img" />
+        <div class="profile-overlay"></div>
+
+        <div class="profile-card-content">
+          <div class="profile-card-header">
+            <h3 class="profile-card-name">
+              Karina Estévez
+            </h3>
+            <p class="profile-card-title">Comercio Exterior & Negocios Internacionales</div>
+          
+          <p class="profile-card-desc">
+            Optimización de cadenas de suministro y gestión aduanera internacional.
+          </p>
+          
+          <div class="profile-socials">
+            <a href={social.linkedin} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
+              <svg class="btn-icon"><use href="#icon-linkedin" /></svg>
+            </a>
+            <a href={social.twitter} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Twitter">
+              <svg class="btn-icon"><use href="#icon-twitter" /></svg>
+            </a>
+            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Descargar CV">
+              <svg class="btn-icon"><use href="#icon-file-text" /></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Latest Blog Post Card (with Image) -->
+      <a href={`/blog/${latestPost.slug}`} class="bento-card bento-blog animate-fade-in-up delay-200">
+        <div class="blog-header-row">
+          <div class="blog-pill">Último en el blog</div>
+          <img src={latestPost.image} alt={latestPost.title} class="blog-thumb-img" />
+        </div>
+        <h3>{latestPost.title}</h3>
+        <p>{latestPost.excerpt.substring(0, 70)}...</p>
+        <span class="read-more">Leer artículo <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
+      </a>
+
+      <!-- 4. Previous Blog Post Card (without Image) -->
+      <a href={`/blog/${secondLatestPost.slug}`} class="bento-card bento-blog animate-fade-in-up delay-300">
+        <div class="blog-pill">Destacado</div>
+        <span class="blog-date">{secondLatestPost.date}</span>
+        <h3>{secondLatestPost.title}</h3>
+        <p>{secondLatestPost.excerpt.substring(0, 80)}...</p>
+        <span class="read-more">Leer artículo <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-bento {
+    padding: calc(var(--nav-height) + var(--space-4)) 0 var(--space-8);
+    background-color: var(--bg-primary);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bento-grid {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, auto);
+      gap: var(--space-6);
+    }
+  }
+
+  .bento-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-3xl);
+    padding: var(--space-6);
+    overflow: hidden;
+    position: relative;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .bento-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  :global([data-theme="dark"]) .bento-card {
+    border-color: var(--color-neutral-700);
+    background: linear-gradient(145deg, var(--bg-secondary), var(--bg-tertiary));
+  }
+
+  /* Main Intro */
+  .bento-main {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-gradient-start) 100%);
+  }
+
+  @media (min-width: 768px) {
+    .bento-main {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 1024px) {
+    .bento-main {
+      grid-column: span 2;
+      grid-row: span 2;
+      padding: var(--space-12);
+    }
+  }
+
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-primary-50);
+    color: var(--color-primary-700);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-6);
+    width: fit-content;
+  }
+  
+  :global([data-theme="dark"]) .hero-label {
+    background-color: var(--color-primary-900);
+    color: var(--color-primary-200);
+  }
+
+  .hero-title {
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+    line-height: 1.1;
+    margin-bottom: var(--space-4);
+  }
+
+  .highlight {
+    background: linear-gradient(120deg, var(--color-primary-500), var(--color-accent-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* display: inline-block; */
+  }
+
+  .hero-description {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .hero-cta {
+      flex-wrap: nowrap;
+    }
+    .hero-cta .btn {
+      white-space: nowrap;
+    }
+  }
+
+  /* Profile Card (Green Theme) */
+  .bento-profile {
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: 400px;
+    border: 1px solid var(--color-neutral-200);
+    overflow: hidden;
+    background-color: #0f172a; /* Dark base fallback */
+  }
+
+  :global([data-theme="dark"]) .bento-profile {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(0, 119, 255, 0.1);
+  }
+
+  /* Glow element like Abu Fahim's card top border glow on hover or default */
+  .bento-profile::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    z-index: 4;
+  }
+  .bento-profile:hover::after {
+    opacity: 1;
+  }
+
+  .profile-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    z-index: 1;
+    transition: transform var(--transition-slow);
+  }
+
+  .bento-profile:hover .profile-bg-img {
+    transform: scale(1.05);
+  }
+
+  .profile-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 23, 42, 0) 0%,
+      rgba(15, 23, 42, 0.2) 40%,
+      rgba(15, 23, 42, 0.6) 70%,
+      rgba(15, 23, 42, 0.8) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .profile-badge-top {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-full);
+    color: #ffffff !important;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .profile-card-content {
+    position: relative;
+    z-index: 3;
+    margin: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background-color: rgba(15, 23, 42, 0.55) !important;
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: var(--radius-2xl);
+    color: #ffffff !important;
+    box-sizing: border-box;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .profile-card-header {
+    margin-bottom: var(--space-2);
+  }
+
+  .profile-card-name {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: #ffffff !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .profile-card-title {
+    font-size: var(--text-xs);
+    color: var(--color-primary-300) !important;
+    font-weight: var(--font-semibold);
+    margin: var(--space-1) 0 0 0;
+  }
+
+  .profile-card-desc {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.8) !important;
+    line-height: 1.4;
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .profile-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .profile-socials {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .social-icon-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .social-icon-link:hover {
+    background-color: #ffffff;
+    color: #0f172a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+  }
+
+  /* Tooltip Popover */
+  .social-icon-link::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+  }
+
+  .social-icon-link:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (min-width: 1024px) {
+    .bento-profile {
+      grid-column: span 1;
+      grid-row: span 2;
+    }
+  }
+
+  /* Blog Card (Blue Theme) */
+  .bento-blog {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-primary-tint);
+    border-color: var(--border-medium);
+  }
+  :global([data-theme="dark"]) .bento-blog {
+    background: var(--bg-primary-tint);
+    border-color: var(--border-light);
+  }
+  
+  .blog-pill {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: var(--font-bold);
+    color: var(--color-primary-600);
+    margin-bottom: var(--space-2);
+  }
+  :global([data-theme="dark"]) .blog-pill { color: var(--color-primary-400); }
+
+  .bento-blog h3 {
+    font-size: var(--text-lg);
+    line-height: 1.3;
+    margin-bottom: var(--space-2);
+    font-weight: var(--font-semibold);
+  }
+  .bento-blog p { font-size: var(--text-sm); margin-bottom: var(--space-4); flex-grow: 1;}
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--font-medium);
+    color: var(--color-primary-600);
+    font-size: var(--text-sm);
+  }
+  :global([data-theme="dark"]) .read-more { color: var(--color-primary-400); }
+
+  /* New Blog Cards Styles */
+  .blog-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-2);
+  }
+  .blog-thumb-img {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+  .blog-date {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-6);
+    height: 48px;
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-medium);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+  }
+  .btn-lg { height: 56px; font-size: var(--text-lg); padding: 0 var(--space-6); }
+  .btn-primary { background-color: var(--color-primary-600); color: var(--text-inverse); }
+  .btn-primary:hover { background-color: var(--color-primary-700); }
+  .btn-secondary { background-color: transparent; border: 2px solid var(--color-neutral-300); color: var(--text-primary); }
+  .btn-secondary:hover { border-color: var(--text-primary); }
+  :global([data-theme="dark"]) .btn-secondary { color: var(--text-primary); border-color: var(--color-neutral-600); }
+  :global([data-theme="dark"]) .btn-secondary:hover { border-color: var(--text-primary); background-color: var(--bg-tertiary); }
+</style>

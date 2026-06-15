@@ -1,0 +1,498 @@
+---
+import personaData from '@/data/persona.json';
+
+const { experience } = personaData;
+---
+
+<section class="experience section-lg" id="experiencia">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-label">Mi Trayectoria</span>
+      <h2 class="section-title">Experiencia Profesional</h2>
+      <p class="section-subtitle">
+        Un recorrido por mis logros y contribuciones en el mundo del Comercio Exterior
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      {experience.map((exp, index) => (
+        <div class={`timeline-item ${index === 0 ? 'is-expanded' : ''}`} data-index={index}>
+          <!-- Timeline Line -->
+          {index !== experience.length - 1 && <div class="timeline-line"></div>}
+          
+          <!-- Timeline Dot -->
+          <div class="timeline-dot">
+            <svg class="dot-icon">
+              <use href="#icon-briefcase" />
+            </svg>
+          </div>
+
+          <!-- Desktop Period -->
+          <div class="timeline-period timeline-period-desktop">
+            {exp.period}
+          </div>
+          
+          <!-- Timeline Content -->
+          <div class="timeline-content">
+            <!-- Header / Summary (Clickable) -->
+            <div class="timeline-summary" role="button" tabindex="0">
+              <div class="timeline-summary-content">
+                <div class="timeline-period timeline-period-mobile">
+                  <svg class="period-icon">
+                    <use href="#icon-calendar" />
+                  </svg>
+                  {exp.period}
+                </div>
+                
+                <h3 class="timeline-position">{exp.position}</h3>
+                <p class="timeline-company">
+                  <svg class="company-icon">
+                    <use href="#icon-globe" />
+                  </svg>
+                  {exp.company}
+                </p>
+              </div>
+              
+              <button class="expand-btn" aria-label="Expandir detalles" tabindex="-1">
+                <svg viewBox="0 0 24 24" class="expand-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            
+            <!-- Expandable Details -->
+            <div class="timeline-details-wrapper">
+              <div class="timeline-details">
+                <div class="timeline-details-inner">
+                  <p class="timeline-description">{exp.description}</p>
+                  
+                  {exp.achievements && exp.achievements.length > 0 && (
+                    <div class="timeline-achievements">
+                      <h4 class="achievements-title">Logros destacados:</h4>
+                      <ul class="achievements-list">
+                        {exp.achievements.map((achievement) => (
+                          <li class="achievement-item">
+                            <svg class="check-icon">
+                              <use href="#icon-check" />
+                            </svg>
+                            {achievement}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Call to Action -->
+    <div class="experience-cta">
+      <p class="cta-text">
+        ¿Interesado en mi perfil profesional?
+      </p>
+      <a href="/contacto" class="btn btn-primary">
+        <svg class="btn-icon">
+          <use href="#icon-send" />
+        </svg>
+        Contáctame
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience {
+    background-color: var(--bg-primary);
+    position: relative;
+  }
+
+  /* Timeline Container */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Timeline Item */
+  .timeline-item {
+    position: relative;
+    padding-left: var(--space-12);
+    padding-bottom: var(--space-8);
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Timeline Line */
+  .timeline-line {
+    position: absolute;
+    left: calc(var(--space-6) - 1px);
+    top: var(--space-8);
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-primary-300),
+      var(--color-secondary-300)
+    );
+  }
+
+  /* Timeline Dot */
+  .timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--space-6) * 2);
+    height: calc(var(--space-6) * 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    border: 3px solid var(--color-primary-400);
+    border-radius: var(--radius-full);
+    z-index: 1;
+    transition: all var(--transition-base);
+  }
+
+  .timeline-item:hover .timeline-dot,
+  .timeline-item.is-expanded .timeline-dot {
+    background-color: var(--color-primary-500);
+    border-color: var(--color-primary-500);
+    transform: scale(1.1);
+  }
+
+  .timeline-item:hover .timeline-dot .dot-icon,
+  .timeline-item.is-expanded .timeline-dot .dot-icon {
+    color: var(--text-inverse);
+  }
+
+  .dot-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--color-primary-500);
+    transition: color var(--transition-base);
+  }
+
+  /* Periods */
+  .timeline-period {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-primary-600);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--bg-primary-tint);
+    border-radius: var(--radius-full);
+  }
+
+  .timeline-period-desktop {
+    display: none;
+  }
+
+  .period-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Desktop layout changes */
+  @media (min-width: 768px) {
+    .timeline-item {
+      padding-left: 220px; /* Space for period (approx 150px) + dot/line */
+    }
+
+    .timeline-line {
+      left: calc(160px + var(--space-6) - 1px);
+    }
+
+    .timeline-dot {
+      left: 160px;
+    }
+
+    .timeline-period-desktop {
+      display: inline-flex;
+      position: absolute;
+      left: 0;
+      top: var(--space-1);
+      width: 130px;
+      justify-content: flex-end;
+      text-align: right;
+      background-color: transparent;
+      padding: 0;
+      font-size: var(--text-base);
+      color: var(--color-primary-600);
+      font-weight: var(--font-bold);
+    }
+
+    .timeline-period-mobile {
+      display: none;
+    }
+  }
+
+  /* Timeline Content */
+  .timeline-content {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--border-light);
+    transition: all var(--transition-base);
+    overflow: hidden;
+  }
+
+  .timeline-item:hover .timeline-content,
+  .timeline-item.is-expanded .timeline-content {
+    border-color: var(--color-primary-300);
+    box-shadow: var(--shadow-soft-md);
+  }
+
+  /* Summary Section (Always visible) */
+  .timeline-summary {
+    padding: var(--space-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--transition-base);
+  }
+
+  .timeline-summary:hover {
+    background-color: var(--bg-primary-tint);
+  }
+
+  @media (min-width: 768px) {
+    .timeline-summary {
+      padding: var(--space-8);
+      align-items: center;
+    }
+  }
+
+  .timeline-summary-content {
+    flex: 1;
+  }
+
+  .timeline-position {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .timeline-position {
+      margin-top: 0;
+    }
+  }
+
+  .timeline-company {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  .company-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary-500);
+  }
+
+  /* Expand Button */
+  .expand-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    color: var(--text-secondary);
+    transition: all var(--transition-base);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: var(--space-4);
+  }
+
+  .expand-btn:hover {
+    background-color: var(--bg-primary);
+    color: var(--color-primary-500);
+  }
+
+  .expand-icon {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+  }
+
+  .timeline-item.is-expanded .expand-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Details Section (Expandable) */
+  .timeline-details-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
+  }
+
+  .timeline-item.is-expanded .timeline-details-wrapper {
+    grid-template-rows: 1fr;
+  }
+
+  .timeline-details {
+    overflow: hidden;
+  }
+
+  .timeline-details-inner {
+    padding: 0 var(--space-6) var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .timeline-details-inner {
+      padding: 0 var(--space-8) var(--space-8);
+    }
+  }
+
+  .timeline-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-light);
+  }
+
+  /* Achievements */
+  .timeline-achievements {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .achievements-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .achievements-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .achievement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-snug);
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--color-success);
+    margin-top: 2px;
+  }
+
+  /* CTA Section */
+  .experience-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-16);
+    padding: var(--space-10);
+    background: var(--bg-card-primary-tint);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-2xl);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .experience-cta {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .cta-text {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Animation on Scroll */
+  .timeline-item {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+</style>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observerOptions = {
+    threshold: 0.2,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.timeline-item').forEach((item) => {
+    observer.observe(item);
+  });
+
+  // Accordion Logic
+  document.querySelectorAll('.timeline-summary').forEach((summary) => {
+    summary.addEventListener('click', () => {
+      const item = summary.closest('.timeline-item');
+      item.classList.toggle('is-expanded');
+    });
+
+    // Keyboard accessibility for the accordion
+    summary.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        summary.click();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,351 @@
+---
+import personaData from '@/data/persona.json';
+
+const { skills } = personaData;
+
+const categoryIcons: Record<string, string> = {
+  'Logística y Cadena de Suministro': 'ti-truck',
+  'Procesos Aduaneros': 'ti-building-bank',
+  'Gestión y Negociación': 'ti-briefcase',
+  'Herramientas y Sistemas': 'ti-device-desktop',
+  'Idiomas': 'ti-message-circle',
+  'Comercio Internacional': 'ti-world'
+};
+
+const softSkills = [
+  { name: 'Pensamiento analítico', icon: 'ti-chart-dots' },
+  { name: 'Liderazgo', icon: 'ti-users' },
+  { name: 'Orientación a resultados', icon: 'ti-target' },
+  { name: 'Comunicación efectiva', icon: 'ti-message-dots' },
+  { name: 'Adaptabilidad', icon: 'ti-refresh' },
+  { name: 'Trabajo en equipo', icon: 'ti-puzzle' }
+];
+
+// Combine the array with itself for an infinite loop in the template
+const carouselSkills = [...skills, ...skills];
+---
+
+<!-- Iconos Tabler (outline) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+<section class="skills-section section" id="conocimientos" aria-label="Conocimientos y Habilidades">
+  <div class="container">
+    <div class="skills-header">
+      <p class="section-label">Mi expertise</p>
+      <h2 class="section-title">Conocimientos y Habilidades</h2>
+      <p class="section-sub">Competencias especializadas desarrolladas a lo largo de mi trayectoria</p>
+    </div>
+
+    <div class="carousel-outer">
+      <div class="carousel-track" id="carousel-track">
+        {carouselSkills.map((skillCategory, index) => (
+          <article class="skill-card" aria-hidden={index >= skills.length ? "true" : "false"}>
+            <div class="card-head">
+              <i class={`ti ${categoryIcons[skillCategory.category] || 'ti-star'} card-icon`} aria-hidden="true"></i>
+              <span class="card-title">{skillCategory.category}</span>
+            </div>
+            <ul class="tag-list">
+              {skillCategory.items.map((skill) => (
+                <li>{skill}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Habilidades blandas -->
+    <div class="soft-skills">
+      <p class="soft-label">Habilidades Blandas</p>
+      <div class="pill-list">
+        {softSkills.map(skill => (
+          <span class="pill">
+            <i class={`ti ${skill.icon}`} aria-hidden="true"></i>
+            {skill.name}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // El script debe correr en el cliente (Astro lo hace por defecto con las etiquetas script normales)
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('carousel-track');
+    if (!track) return;
+    
+    let isDragging = false;
+    let startX = 0;
+    let originOffset = 0;
+
+    /* Leer el translateX actual del track */
+    function getCurrentX() {
+      const matrix = new DOMMatrix(window.getComputedStyle(track).transform);
+      return matrix.m41;
+    }
+
+    /* Pausar al hover */
+    track.addEventListener('mouseenter', () => track.classList.add('paused'));
+    track.addEventListener('mouseleave', () => {
+      if (!isDragging) track.classList.remove('paused');
+    });
+
+    /* Touch: pausar al tocar */
+    track.addEventListener('touchstart', () => track.classList.add('paused'), { passive: true });
+    track.addEventListener('touchend', () => {
+      if (!isDragging) track.classList.remove('paused');
+    });
+
+    /* Drag con mouse */
+    track.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      track.classList.add('paused', 'dragging');
+      startX = e.clientX;
+      originOffset = getCurrentX();
+      track.style.animation = 'none';
+      track.style.transform = `translateX(${originOffset}px)`;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const delta = e.clientX - startX;
+      let newX = originOffset + delta;
+
+      /* Bucle infinito: mantener entre 0 y -50% */
+      const halfW = track.scrollWidth / 2;
+      if (newX < -halfW) newX += halfW;
+      if (newX > 0)      newX -= halfW;
+
+      track.style.transform = `translateX(${newX}px)`;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      track.classList.remove('dragging');
+
+      /* Retomar animación desde la posición actual */
+      const currentX = getCurrentX();
+      const halfW    = track.scrollWidth / 2;
+      const progress = Math.abs(currentX) / halfW; /* 0–1 */
+      
+      const durationStr = getComputedStyle(document.documentElement).getPropertyValue('--scroll-duration');
+      const duration = parseFloat(durationStr) || 28;
+      
+      const delay = -(progress * duration);
+
+      track.style.transform = '';
+      track.style.animation = '';
+      track.style.animationDelay = `${delay}s`;
+      track.classList.remove('paused');
+    });
+  });
+</script>
+
+<style>
+  .skills-section {
+    --card-width: 280px;
+    --card-gap: 16px;
+    --scroll-duration: 40s;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: var(--space-20);
+  }
+
+  .skills-header {
+    padding: 0 var(--space-6) var(--space-10);
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+    line-height: 1.25;
+  }
+
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: var(--text-4xl);
+    }
+  }
+
+  .section-sub {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .carousel-outer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: var(--space-12);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: var(--card-gap);
+    width: max-content;
+    padding: var(--space-4) var(--space-8);
+    animation: marquee var(--scroll-duration) linear infinite;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .carousel-track:active {
+    cursor: grabbing;
+  }
+
+  .carousel-track.paused {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .skill-card {
+    flex-shrink: 0;
+    width: var(--card-width);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    pointer-events: none;
+  }
+
+  .carousel-track:not(.dragging) .skill-card {
+    pointer-events: auto;
+  }
+
+  .skill-card:hover {
+    border-color: var(--color-primary-300);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .card-icon {
+    font-size: 20px;
+    color: var(--color-primary-500);
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tag-list li {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .tag-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-primary-400);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .soft-skills {
+    padding: 0 var(--space-6);
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .soft-label {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+    text-align: center;
+  }
+
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+    transition: all .2s ease;
+  }
+
+  .pill:hover {
+    border-color: var(--color-primary-300);
+    background: var(--bg-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .pill i {
+    font-size: 16px;
+    color: var(--color-primary-500);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      animation: none;
+    }
+    .carousel-outer {
+      overflow-x: auto;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+  }
+</style>
