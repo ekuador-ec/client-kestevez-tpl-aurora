@@ -1,0 +1,259 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Contact from '@/components/Contact.astro';
+import personaData from '@/data/persona.json';
+
+const { personal } = personaData;
+---
+
+<Layout 
+  title="Contacto | Karina Estévez - Comercio Exterior"
+  description="¿Necesitas ayuda con tu operación de Comercio Exterior? Contáctame y conversemos sobre cómo puedo contribuir al éxito de tu empresa."
+  activePage="contacto"
+>
+  <!-- Page Hero — exclusive to /contacto -->
+  <header class="contact-page-hero">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-link">Inicio</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Contacto</span>
+      </nav>
+
+      <div class="page-hero-body">
+        <!-- Left: headline block -->
+        <div class="page-hero-text">
+          <span class="page-hero-label">Disponible para proyectos</span>
+          <h1 class="page-hero-title">
+            Hablemos de tu<br />
+            <span class="page-hero-highlight">próximo proyecto</span>
+          </h1>
+          <p class="page-hero-sub">
+            Cuéntame en qué puedo ayudarte y te respondo en menos de 24 horas.
+            Trabajo con empresas de todos los tamaños.
+          </p>
+        </div>
+
+        <!-- Right: stat + CTA strip -->
+        <div class="page-hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-number">{personal.yearsExperience}+</span>
+            <span class="hero-stat-label">años de<br/>experiencia</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-number">48h</span>
+            <span class="hero-stat-label">tiempo de<br/>respuesta máx.</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-number">100%</span>
+            <span class="hero-stat-label">remoto &amp;<br/>presencial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <Contact />
+</Layout>
+
+<style>
+  /* ─── Page Hero ─────────────────────────────────────────── */
+  .contact-page-hero {
+    padding: calc(var(--nav-height) + var(--space-12)) 0 var(--space-16);
+    background: linear-gradient(
+      135deg,
+      var(--bg-gradient-start) 0%,
+      var(--bg-secondary) 60%,
+      var(--bg-gradient-end) 100%
+    );
+    border-bottom: 1px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative background ring */
+  .contact-page-hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-primary-100) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  :global([data-theme="dark"]) .contact-page-hero::before {
+    background: radial-gradient(circle, var(--bg-primary-tint) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-10);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+  }
+
+  .breadcrumb-link {
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--color-primary-600);
+  }
+
+  .breadcrumb-sep {
+    color: var(--border-strong);
+  }
+
+  .breadcrumb-current {
+    color: var(--color-primary-600);
+    font-weight: var(--font-medium);
+  }
+
+  /* Hero body: two-column layout */
+  .page-hero-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .page-hero-body {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-12);
+    }
+  }
+
+  /* Left text block */
+  .page-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+  }
+
+  .page-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary-600);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+  }
+
+  /* Pulsing dot */
+  .page-hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    animation: pulse-dot 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.75); }
+  }
+
+  .page-hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .page-hero-highlight {
+    background: linear-gradient(120deg, var(--color-primary-500), var(--color-secondary-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-hero-sub {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+    max-width: 46ch;
+  }
+
+  /* Right stats strip */
+  .page-hero-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-shrink: 0;
+    padding: var(--space-6) var(--space-8);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-soft-md);
+  }
+
+  :global([data-theme="dark"]) .page-hero-stats {
+    background: var(--bg-secondary);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-1);
+  }
+
+  .hero-stat-number {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--color-primary-600);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .hero-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border-medium);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .page-hero-stats {
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+    }
+    .hero-stat-number {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>
