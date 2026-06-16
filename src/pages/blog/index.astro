@@ -84,9 +84,9 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
             <p class="cta-text">Contáctame directamente para consultas sobre Comercio Exterior.</p>
             <a href="/contacto" class="btn btn-primary w-full">
               <svg class="btn-icon">
-                <use href="#icon-send" />
+                <use href="#icon-mobile-phone" />
               </svg>
-              Contáctame
+              Escríbeme
             </a>
           </div>
         </aside>
@@ -147,7 +147,7 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
         <p class="cta-text">No dudes en contactarme. Estoy aquí para ayudarte.</p>
         <a href="/contacto" class="btn btn-primary btn-lg">
           <svg class="btn-icon">
-            <use href="#icon-send" />
+            <use href="#icon-talk-bubbles" />
           </svg>
           Hablemos
         </a>
@@ -294,6 +294,10 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
     color: var(--color-primary-700);
     font-weight: var(--font-medium);
   }
+  :global([data-theme="dark"]) .category-btn.active {
+    background-color: var(--color-primary-600);
+    color: #ffffff;
+  }
 
   .category-icon {
     width: 18px;
@@ -314,6 +318,10 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
     background-color: var(--color-primary-100);
     color: var(--color-primary-600);
   }
+  :global([data-theme="dark"]) .category-btn.active .category-count {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
 
   /* Sidebar CTA */
   .sidebar-cta {
@@ -322,9 +330,13 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
     padding: var(--space-6);
     border: 1px solid var(--color-primary-100);
   }
+  :global([data-theme="dark"]) .sidebar-cta {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(15, 23, 42, 0.6) 100%);
+    border-color: rgba(37, 99, 235, 0.25);
+  }
 
   .cta-title {
-    font-size: var(--text-base);
+    font-size: var(--text-lg);
     font-weight: var(--font-semibold);
     color: var(--text-primary);
     margin-bottom: var(--space-2);
@@ -436,6 +448,10 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
     font-weight: var(--font-medium);
     border-radius: var(--radius-full);
   }
+  :global([data-theme="dark"]) .post-category-badge {
+    background-color: var(--bg-tertiary);
+    color: var(--color-primary-300);
+  }
 
   .post-content {
     padding: var(--space-5);
@@ -482,6 +498,9 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
     font-weight: var(--font-medium);
     color: var(--color-primary-600);
     transition: gap var(--transition-fast);
+  }
+  :global([data-theme="dark"]) .read-more {
+    color: var(--color-primary-400);
   }
 
   .post-card:hover .read-more {

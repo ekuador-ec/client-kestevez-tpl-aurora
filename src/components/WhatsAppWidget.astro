@@ -161,6 +161,7 @@ const isLeft = whatsappWidget.position === 'left';
     align-items: center;
     justify-content: center;
     position: relative;
+    z-index: 1061; /* Ensure FAB stays above backdrop (1050) */
     padding: 0;
     box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0,0,0,0.12);
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -325,14 +326,13 @@ const isLeft = whatsappWidget.position === 'left';
     text-decoration: none;
     color: var(--wa-text);
     border: 1px solid transparent;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    transition: background 0.18s ease, border-color 0.18s ease;
     background: transparent;
   }
 
   .wa-channel:hover {
     background: var(--wa-bg-hover);
     border-color: var(--wa-border);
-    transform: translateX(2px);
     color: var(--wa-text);
   }
 

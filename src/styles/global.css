@@ -251,7 +251,7 @@
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-tertiary: #94a3b8;
-  --text-inverse: #0f172a;
+  --text-inverse: #ffffff;
   
   /* Slightly adjusted saturated tokens for dark surfaces if needed */
   --color-primary-100: #1e3a8a; /* Flip roles: Blue primary */

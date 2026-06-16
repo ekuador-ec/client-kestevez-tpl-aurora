@@ -96,12 +96,22 @@ const { experience } = personaData;
       <p class="cta-text">
         ¿Interesado en mi perfil profesional?
       </p>
-      <a href="/contacto" class="btn btn-primary">
-        <svg class="btn-icon">
-          <use href="#icon-send" />
-        </svg>
-        Contáctame
-      </a>
+      <div class="cta-actions">
+        <a href="/cv.pdf" download="CV_Karina_Estevez.pdf" class="btn btn-secondary">
+          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Descargar CV
+        </a>
+        <a href="/contacto" class="btn btn-primary">
+          <svg class="btn-icon">
+            <use href="#icon-mobile-phone" />
+          </svg>
+          Escríbeme
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -418,7 +428,7 @@ const { experience } = personaData;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-6);
     margin-top: var(--space-16);
     padding: var(--space-10);
     background: var(--bg-card-primary-tint);
@@ -432,6 +442,21 @@ const { experience } = personaData;
       flex-direction: row;
       justify-content: space-between;
       text-align: left;
+    }
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  @media (min-width: 480px) {
+    .cta-actions {
+      flex-direction: row;
+      justify-content: center;
+      width: auto;
     }
   }
 

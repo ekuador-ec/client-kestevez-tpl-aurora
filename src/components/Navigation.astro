@@ -13,7 +13,6 @@ const navItems = [
   { id: 'sobre-mi', label: 'Sobre Mí', href: '/#sobre-mi' },
   { id: 'experiencia', label: 'Experiencia', href: '/#experiencia' },
   { id: 'conocimientos', label: 'Conocimientos', href: '/#conocimientos' },
-  { id: 'blog', label: 'Blog', href: '/blog' },
 ];
 
 const whatsappLink = `https://wa.me/${personal.whatsapp}`;
@@ -43,9 +42,16 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
 
     <!-- CTA Buttons & Theme Toggle -->
     <div class="nav-actions">
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema">
-        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <button id="theme-toggle" class="theme-switch" aria-label="Cambiar tema">
+        <span class="theme-switch-track">
+          <span class="theme-switch-icon sun">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+          <span class="theme-switch-icon moon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </span>
+          <span class="theme-switch-thumb"></span>
+        </span>
       </button>
 
       <a href="/blog" class="btn btn-secondary btn-sm">
@@ -56,7 +62,7 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
       </a>
       <a href="/contacto" class="btn btn-primary btn-sm">
         <svg class="icon">
-          <use href="#icon-send" />
+          <use href="#icon-mailbox" />
         </svg>
         Contáctame
       </a>
@@ -69,6 +75,10 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
       </svg>
     </button>
   </nav>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav-overlay" id="mobileOverlay"></div>
 
   <!-- Mobile Navigation -->
   <div class="mobile-nav" id="mobileNav">
@@ -98,9 +108,20 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
     </ul>
     
     <div class="mobile-nav-footer">
-      <button id="mobile-theme-toggle" class="btn btn-secondary w-full" style="display: flex; justify-content: center; gap: 8px;">
-        Cambiar Tema
-      </button>
+        <div class="mobile-theme-wrapper" style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); background-color: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border-medium);">
+          <span style="font-weight: var(--font-medium); color: var(--text-primary); font-size: var(--text-sm);">Apariencia</span>
+          <button id="mobile-theme-toggle" class="theme-switch" aria-label="Cambiar tema">
+            <span class="theme-switch-track">
+              <span class="theme-switch-icon sun">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+              </span>
+              <span class="theme-switch-icon moon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              </span>
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+        </div>
       <a href="/blog" class="btn btn-secondary w-full">
         <svg class="icon">
           <use href="#icon-book" />
@@ -115,7 +136,6 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
       </a>
     </div>
   </div>
-</header>
 
 <style>
   .header {
@@ -188,7 +208,7 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
     left: 0;
     width: 0;
     height: 2px;
-    background-color: var(--color-primary-500);
+    background: linear-gradient(90deg, var(--color-primary-500), var(--color-accent-500));
     transition: width var(--transition-base);
   }
 
@@ -202,51 +222,88 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
     width: 100%;
   }
 
-  /* Theme Toggle Button */
-  .theme-toggle-btn {
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-medium);
+  /* Theme Switch Styles */
+  .theme-switch {
+    background: none;
+    border: none;
+    padding: 0;
     cursor: pointer;
-    color: var(--color-primary-600);
-    width: 40px;
-    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+  }
+
+  .theme-switch-track {
+    width: 56px;
+    height: 28px;
+    background-color: var(--color-neutral-200);
     border-radius: var(--radius-full);
+    position: relative;
+    transition: background-color var(--transition-base), border-color var(--transition-base);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    border: 1px solid var(--border-medium);
+  }
+
+  :global([data-theme="dark"]) .theme-switch-track {
+    background-color: var(--color-neutral-800);
+    border-color: var(--color-neutral-700);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .theme-switch-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-base);
-    box-shadow: var(--shadow-soft-sm);
+    z-index: 1;
+    color: var(--text-tertiary);
+    transition: color var(--transition-base);
   }
 
-  .theme-toggle-btn:hover {
-    background-color: var(--color-primary-50);
-    color: var(--color-primary-700);
-    border-color: var(--color-primary-400);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-soft-md);
+  .theme-switch-icon.sun {
+    color: #f59e0b; /* Amber */
   }
 
-  .theme-toggle-btn:active {
-    transform: translateY(0);
+  :global([data-theme="dark"]) .theme-switch-icon.sun {
+    color: var(--text-tertiary);
   }
 
-  :global([data-theme="dark"]) .theme-toggle-btn {
-    background-color: var(--bg-secondary);
-    border-color: var(--border-light);
-    color: var(--color-primary-300);
+  .theme-switch-icon.moon {
+    color: var(--text-tertiary);
   }
 
-  :global([data-theme="dark"]) .theme-toggle-btn:hover {
-    background-color: var(--bg-tertiary);
-    color: var(--color-primary-400);
-    border-color: var(--color-primary-600);
+  :global([data-theme="dark"]) .theme-switch-icon.moon {
+    color: #60a5fa; /* Blue */
   }
 
-  :global([data-theme="dark"]) .icon-moon {
-    display: none;
+  .theme-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    z-index: 2;
   }
-  :global([data-theme="dark"]) .icon-sun {
-    display: block !important;
+
+  :global([data-theme="dark"]) .theme-switch-thumb {
+    transform: translateX(28px);
+    background-color: var(--color-neutral-200);
+  }
+
+  .theme-switch:hover .theme-switch-thumb {
+    box-shadow: 0 0 0 4px var(--color-primary-50);
+  }
+
+  :global([data-theme="dark"]) .theme-switch:hover .theme-switch-thumb {
+    box-shadow: 0 0 0 4px var(--color-neutral-700);
   }
 
   .nav-actions {
@@ -379,21 +436,22 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
   }
 
   /* Mobile Nav Overlay */
-  .mobile-nav::before {
-    content: '';
+  .mobile-nav-overlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     visibility: hidden;
     transition: all var(--transition-base);
-    z-index: -1;
+    z-index: var(--z-modal-backdrop);
   }
 
-  .mobile-nav.open::before {
+  .mobile-nav-overlay.open {
     opacity: 1;
     visibility: visible;
   }
@@ -404,19 +462,23 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileCloseBtn = document.getElementById('mobileCloseBtn');
   const mobileNav = document.getElementById('mobileNav');
+  const mobileOverlay = document.getElementById('mobileOverlay');
 
   function openMobileNav() {
     mobileNav?.classList.add('open');
+    mobileOverlay?.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeMobileNav() {
     mobileNav?.classList.remove('open');
+    mobileOverlay?.classList.remove('open');
     document.body.style.overflow = '';
   }
 
   mobileMenuBtn?.addEventListener('click', openMobileNav);
   mobileCloseBtn?.addEventListener('click', closeMobileNav);
+  mobileOverlay?.addEventListener('click', closeMobileNav);
 
   // Close on link click
   document.querySelectorAll('.mobile-nav-link').forEach(link => {
@@ -443,4 +505,39 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
 
   themeToggle?.addEventListener('click', toggleTheme);
   mobileThemeToggle?.addEventListener('click', toggleTheme);
+
+  // Scroll Spy for Navigation Links
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+  const sections = document.querySelectorAll('section[id]');
+  
+  if (sections.length > 0 && navLinks.length > 0) {
+    function updateActiveLink() {
+      let currentId = '';
+      
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.35) {
+          currentId = section.getAttribute('id');
+        }
+      });
+
+      if (window.scrollY < 50) {
+        currentId = 'inicio';
+      }
+
+      if (currentId) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          const href = link.getAttribute('href');
+          if (href === `/#${currentId}` || (currentId === 'inicio' && href === '/')) {
+            link.classList.add('active');
+          }
+        });
+      }
+    }
+
+    window.addEventListener('scroll', updateActiveLink);
+    // Ejecutar una vez al inicio
+    setTimeout(updateActiveLink, 100);
+  }
 </script>

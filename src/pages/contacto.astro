@@ -24,7 +24,6 @@ const { personal } = personaData;
       <div class="page-hero-body">
         <!-- Left: headline block -->
         <div class="page-hero-text">
-          <span class="page-hero-label">Disponible para proyectos</span>
           <h1 class="page-hero-title">
             Hablemos de tu<br />
             <span class="page-hero-highlight">próximo proyecto</span>
@@ -144,30 +143,6 @@ const { personal } = personaData;
     flex-direction: column;
     gap: var(--space-4);
     flex: 1;
-  }
-
-  .page-hero-label {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
-    color: var(--color-primary-600);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-widest);
-  }
-
-  /* Pulsing dot */
-  .page-hero-label::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #22c55e;
-    animation: pulse-dot 2s ease-in-out infinite;
-    flex-shrink: 0;
   }
 
   @keyframes pulse-dot {

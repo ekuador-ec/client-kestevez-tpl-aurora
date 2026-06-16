@@ -1,12 +1,12 @@
 ---
 import personaData from '@/data/persona.json';
 
-const { personal, social, blogPosts } = personaData;
+const { personal, social, blogPosts, hero } = personaData;
 const latestPost = blogPosts[0];
 const secondLatestPost = blogPosts[1];
 ---
 
-<section class="hero-bento">
+<section id="inicio" class="hero-bento">
   <div class="container">
     <div class="bento-grid">
       
@@ -18,20 +18,20 @@ const secondLatestPost = blogPosts[1];
         </span> -->
         
         <h1 class="hero-title animate-fade-in-up delay-100">
-          Domina el Comercio Exterior y <span class="highlight">los Procesos Aduaneros</span>
+          {hero.title} <span class="highlight">{hero.titleHighlight}</span>
         </h1>
         
         <p class="hero-description animate-fade-in-up delay-200">
-          Accede a análisis, guías y contenido especializado sobre importación, exportación, normativa aduanera y logística internacional. Información práctica para profesionales, empresas y emprendedores.
+          {hero.description}
         </p>
 
         <div class="hero-cta animate-fade-in-up delay-300">
           <a href="/blog" class="btn btn-primary btn-lg">
-            Explorar contenido
+            {hero.primaryButtonText}
             <svg class="btn-icon"><use href="#icon-open-book" /></svg>
           </a>
           <a href="/contacto" class="btn btn-secondary btn-lg">
-            Trabajemos juntos
+            {hero.secondaryButtonText}
             <svg class="btn-icon"><use href="#icon-send-email" /></svg>
           </a>
         </div>
@@ -45,21 +45,25 @@ const secondLatestPost = blogPosts[1];
         <div class="profile-card-content">
           <div class="profile-card-header">
             <h3 class="profile-card-name">
-              Karina Estévez
+              {hero.profileName}
             </h3>
-            <p class="profile-card-title">Comercio Exterior & Negocios Internacionales</div>
+            <p class="profile-card-title">{hero.profileTitle}</div>
           
           <p class="profile-card-desc">
-            Optimización de cadenas de suministro y gestión aduanera internacional.
+            {hero.profileDescription}
           </p>
           
           <div class="profile-socials">
-            <a href={social.linkedin} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
-              <svg class="btn-icon"><use href="#icon-linkedin" /></svg>
-            </a>
-            <a href={social.twitter} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Twitter">
-              <svg class="btn-icon"><use href="#icon-twitter" /></svg>
-            </a>
+            {social.linkedin.active && (
+              <a href={social.linkedin.url} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
+                <svg class="btn-icon"><use href="#icon-linkedin" /></svg>
+              </a>
+            )}
+            {social.twitter.active && (
+              <a href={social.twitter.url} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="X (Twitter)">
+                <svg class="btn-icon"><use href="#icon-twitter" /></svg>
+              </a>
+            )}
             <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Descargar CV">
               <svg class="btn-icon"><use href="#icon-file-text" /></svg>
             </a>
@@ -70,21 +74,21 @@ const secondLatestPost = blogPosts[1];
       <!-- 3. Latest Blog Post Card (with Image) -->
       <a href={`/blog/${latestPost.slug}`} class="bento-card bento-blog animate-fade-in-up delay-200">
         <div class="blog-header-row">
-          <div class="blog-pill">Último en el blog</div>
+          <div class="blog-pill">{hero.latestBlogPill}</div>
           <img src={latestPost.image} alt={latestPost.title} class="blog-thumb-img" />
         </div>
         <h3>{latestPost.title}</h3>
         <p>{latestPost.excerpt.substring(0, 70)}...</p>
-        <span class="read-more">Leer artículo <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
+        <span class="read-more">{hero.readMoreText} <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
       </a>
 
       <!-- 4. Previous Blog Post Card (without Image) -->
       <a href={`/blog/${secondLatestPost.slug}`} class="bento-card bento-blog animate-fade-in-up delay-300">
-        <div class="blog-pill">Destacado</div>
+        <div class="blog-pill">{hero.featuredBlogPill}</div>
         <span class="blog-date">{secondLatestPost.date}</span>
         <h3>{secondLatestPost.title}</h3>
         <p>{secondLatestPost.excerpt.substring(0, 80)}...</p>
-        <span class="read-more">Leer artículo <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
+        <span class="read-more">{hero.readMoreText} <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
       </a>
       
     </div>
@@ -93,11 +97,8 @@ const secondLatestPost = blogPosts[1];
 
 <style>
   .hero-bento {
-    padding: calc(var(--nav-height) + var(--space-4)) 0 var(--space-8);
+    padding: calc(var(--nav-height) + var(--space-8)) 0 var(--space-16);
     background-color: var(--bg-primary);
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
     position: relative;
     overflow: hidden;
   }
