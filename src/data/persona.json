@@ -1,6 +1,6 @@
 {
   "personal": {
-    "name": "Juan Pérez",
+    "name": "Aureliano Buendia",
     "age": 30,
     "location": "Ciudad, País",
     "title": "Título Profesional",
@@ -10,7 +10,8 @@
     "yearsExperience": 5,
     "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "heroStatement": "Empoderando negocios a través de la innovación y la estrategia",
-    "profileImage": "/images/profile.webp"
+    "profileImage": "https://i.postimg.cc/15WMmz8L/profile-demo-t01.webp",
+    "aboutImage": "https://i.postimg.cc/hPCMDGXk/about-me-demo-t01.webp"
   },
   "hero": {
     "title": "Domina tu Área de",
@@ -18,7 +19,7 @@
     "description": "Accede a análisis, guías y contenido especializado sobre tu industria. Información práctica para profesionales, empresas y emprendedores.",
     "primaryButtonText": "Explorar contenido",
     "secondaryButtonText": "Trabajemos juntos",
-    "profileName": "Juan Pérez",
+    "profileName": "Aureliano Buendia",
     "profileTitle": "Especialista en tu Industria",
     "profileDescription": "Optimización de procesos y gestión de proyectos estratégicos.",
     "latestBlogPill": "Último en el blog",
@@ -131,7 +132,7 @@
     "copyright": "© 2024 Juan Pérez. Todos los derechos reservados.",
     "designedBy": "Diseñado y desarrollado por",
     "designerUrl": "https://example.com",
-    "designerName": "Diseñador de Ejemplo"
+    "designerName": ""
   },
   "site": {
     "name": "Juan Pérez - Portafolio Profesional",
