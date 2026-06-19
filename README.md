@@ -1,43 +1,77 @@
-# Astro Starter Kit: Minimal
+# Portfolio Template Aurora
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A modern, fast, and highly customizable personal portfolio template built with **Astro**. This template features a clean UI, smooth View Transitions, Dark/Light mode support, and dynamic content injection via JSON.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Created for [Ekuador](https://github.com/ekuador-ec).
+
+## 🌟 Features
+
+- **Astro 3+**: Ultra-fast performance with zero client-side JavaScript by default.
+- **View Transitions**: Seamless, app-like page navigation with smooth scroll-reveal animations.
+- **Dark/Light Theme**: Built-in theme toggler with `localStorage` persistence and flash-prevention.
+- **Dynamic Content**: Fully driven by a central `persona.json` file for easy updates without touching the components' source code.
+- **WhatsApp Widget**: A floating, highly configurable WhatsApp contact button with business hours support and smart footer detection.
+- **SEO Optimized**: Pre-configured meta tags, Open Graph, and Twitter Cards.
+- **Responsive Design**: Mobile-first architecture using custom CSS properties and modern layouts.
+- **SVG Sprite System**: Efficient icon management via a single SVG sprite for crisp rendering.
 
 ## 🚀 Project Structure
 
-Inside of your Astro project, you'll see the following folders and files:
-
 ```text
 /
-├── public/
+├── public/                # Static assets (images, icons, fonts)
+│   └── icons/
+│       └── sprite.svg     # Centralized SVG icons
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/        # Reusable UI components (Hero, About, Skills, etc.)
+│   ├── data/
+│   │   └── persona.json   # 💡 Central data file (Edit this to update content!)
+│   ├── layouts/           # Page wrappers (Layout, BlogLayout)
+│   ├── pages/             # File-based routing (index.astro, blog, contacto)
+│   └── styles/
+│       └── global.css     # Global CSS variables, reset, View Transition animations
+├── astro.config.mjs       # Astro configuration
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🛠️ Prerequisites
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+It is highly recommended to use **pnpm** as the package manager for this project to ensure dependency resolution matches the lockfile.
 
-Any static assets, like images, can be placed in the `public/` directory.
+- Node.js (v18.14.1 or higher)
+- [pnpm](https://pnpm.io/installation) (v8+ recommended)
 
-## 🧞 Commands
+## 📦 Getting Started
 
-All commands are run from the root of the project, from a terminal:
+1. **Navigate to the project directory**.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+2. **Install dependencies** using `pnpm`:
+   ```bash
+   pnpm install
+   ```
 
-## 👀 Want to learn more?
+3. **Start the local development server**:
+   ```bash
+   pnpm run dev
+   ```
+   The site will be available at `http://localhost:4321`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+4. **Build for production**:
+   ```bash
+   pnpm run build
+   ```
+   This will generate an optimized static build inside the `./dist/` folder.
+
+5. **Preview the production build locally**:
+   ```bash
+   pnpm run preview
+   ```
+
+## 📝 Customization
+
+To customize the portfolio with your own information, simply open `src/data/persona.json` and update the fields. The entire website (hero text, social links, experience timeline, skills carousel, and SEO meta tags) will automatically reflect your changes.
+
+## 👨‍💻 Author
+
+Developed by [@jmvillanueva-dev](https://github.com/jmvillanueva-dev).
+Created for [@ekuador-ec](https://github.com/ekuador-ec).
