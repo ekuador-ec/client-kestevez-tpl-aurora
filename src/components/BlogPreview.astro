@@ -10,6 +10,10 @@ const sortedPosts = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf() 
 const featuredPost = sortedPosts.find(post => post.frontmatter.featured);
 const otherPosts = sortedPosts.filter(post => post.url !== featuredPost?.url);
 
+// CSS view-transition-name must be a valid CSS ident — no dots, slashes, etc.
+const vtSlug = (url: string) =>
+  `post-cover-${url.split('/').pop()!.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
   return date.toLocaleDateString('es-ES', {
@@ -23,7 +27,7 @@ function formatDate(dateString: string): string {
 <section class="blog-preview section" id="blog">
   <div class="container">
     <!-- Section Header -->
-    <div class="section-header">
+    <div class="section-header animate-fade-in-up">
       <span class="section-label">Artículos Recientes</span>
       <h2 class="section-title">{blog.title}</h2>
       <p class="section-subtitle">{blog.description}</p>
@@ -31,10 +35,15 @@ function formatDate(dateString: string): string {
 
     <!-- Featured Post -->
     {featuredPost && (
-      <a href={featuredPost.url} class="featured-post">
+      <a href={featuredPost.url} class="featured-post animate-fade-in-up delay-100">
         <div class="featured-image">
           {featuredPost.frontmatter.image ? (
-            <img src={featuredPost.frontmatter.image} alt={featuredPost.frontmatter.title} class="featured-img" />
+            <img 
+              src={featuredPost.frontmatter.image} 
+              alt={featuredPost.frontmatter.title} 
+              class="featured-img"
+              style={`view-transition-name: ${vtSlug(featuredPost.url)}`}
+            />
           ) : (
             <div class="image-placeholder">
               <svg class="placeholder-icon">
@@ -65,12 +74,17 @@ function formatDate(dateString: string): string {
     )}
 
     <!-- Other Posts Grid -->
-    <div class="posts-grid">
+    <div class="posts-grid animate-fade-in-up delay-200">
       {otherPosts.map((post) => (
         <a href={post.url} class="post-card">
           <div class="post-image">
             {post.frontmatter.image ? (
-              <img src={post.frontmatter.image} alt={post.frontmatter.title} class="post-img" />
+              <img 
+                src={post.frontmatter.image} 
+                alt={post.frontmatter.title} 
+                class="post-img"
+                style={`view-transition-name: ${vtSlug(post.url)}`}
+              />
             ) : (
               <div class="image-placeholder small">
                 <svg class="placeholder-icon">
@@ -102,7 +116,7 @@ function formatDate(dateString: string): string {
     </div>
 
     <!-- View All Button -->
-    <div class="blog-cta">
+    <div class="blog-cta animate-fade-in-up delay-300">
       <a href="/blog" class="btn btn-secondary btn-lg">
         Ver todos los artículos
         <svg class="btn-icon">

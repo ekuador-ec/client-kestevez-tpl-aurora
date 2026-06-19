@@ -30,13 +30,13 @@ const carouselSkills = [...skills, ...skills];
 
 <section class="skills-section section" id="conocimientos" aria-label="Conocimientos y Habilidades">
   <div class="container">
-    <div class="skills-header">
+    <div class="skills-header animate-fade-in-up">
       <p class="section-label">Mi expertise</p>
       <h2 class="section-title">Conocimientos y Habilidades</h2>
       <p class="section-sub">Competencias especializadas desarrolladas a lo largo de mi trayectoria</p>
     </div>
 
-    <div class="carousel-outer">
+    <div class="carousel-outer animate-fade-in-up delay-100">
       <div class="carousel-track" id="carousel-track">
         {carouselSkills.map((skillCategory, index) => (
           <article class="skill-card" aria-hidden={index >= skills.length ? "true" : "false"}>
@@ -55,7 +55,7 @@ const carouselSkills = [...skills, ...skills];
     </div>
 
     <!-- Habilidades blandas -->
-    <div class="soft-skills">
+    <div class="soft-skills animate-fade-in-up delay-200">
       <p class="soft-label">Habilidades Blandas</p>
       <div class="pill-list">
         {softSkills.map(skill => (

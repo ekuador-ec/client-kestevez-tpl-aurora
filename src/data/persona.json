@@ -5,7 +5,7 @@
     "location": "Ciudad, País",
     "title": "Título Profesional",
     "phone": "+1 234 567 8900",
-    "email": "juanperez@email.com",
+    "email": "aurelianobuendia@email.com",
     "whatsapp": "12345678900",
     "yearsExperience": 5,
     "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
@@ -28,19 +28,19 @@
   },
   "social": {
     "linkedin": {
-      "url": "https://linkedin.com/in/juanperez",
+      "url": "https://linkedin.com/in/aurelianobuendia",
       "active": true
     },
     "twitter": {
-      "url": "https://twitter.com/juanperez",
+      "url": "https://twitter.com/aurelianobuendia",
       "active": true
     },
     "instagram": {
-      "url": "https://instagram.com/juanperez",
+      "url": "https://instagram.com/aurelianobuendia",
       "active": true
     },
     "facebook": {
-      "url": "https://facebook.com/juanperez",
+      "url": "https://facebook.com/aurelianobuendia",
       "active": true
     }
   },
@@ -129,15 +129,15 @@
     "alternativeContact": "O contáctame directamente:"
   },
   "footer": {
-    "copyright": "© 2024 Juan Pérez. Todos los derechos reservados.",
+    "copyright": "© 2024 Aureliano Buendia. Todos los derechos reservados.",
     "designedBy": "Diseñado y desarrollado por",
     "designerUrl": "https://example.com",
     "designerName": ""
   },
   "site": {
-    "name": "Juan Pérez - Portafolio Profesional",
+    "name": "Aureliano Buendia",
     "description": "Portafolio Profesional y Blog",
-    "url": "https://juanperez.com"
+    "url": "https://aurelianobuendia.com"
   },
   "whatsappWidget": {
     "position": "right",
@@ -147,11 +147,11 @@
     "channels": [
       {
         "id": "chat-with-me",
-        "name": "Juan Pérez",
+        "name": "Aureliano Buendia",
         "description": "Hablemos de tu proyecto o cualquier pregunta que tengas.",
         "phone": "12345678900",
         "avatar": "/images/profile.webp",
-        "message": "¡Hola Juan! 👋 Quería consultar sobre...",
+        "message": "¡Hola Aureliano! 👋 Quería consultar sobre...",
         "schedule": {
           "timezone": "America/Guayaquil",
           "weekdays": { "start": "09:00", "end": "17:00" },

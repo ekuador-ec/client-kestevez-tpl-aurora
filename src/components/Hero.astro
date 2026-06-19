@@ -4,6 +4,7 @@ import personaData from '@/data/persona.json';
 const { personal, social, blogPosts, hero } = personaData;
 const latestPost = blogPosts[0];
 const secondLatestPost = blogPosts[1];
+const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(personal.name)}`;
 ---
 
 <section id="inicio" class="hero-bento">
@@ -17,15 +18,15 @@ const secondLatestPost = blogPosts[1];
           Comercio Exterior y Negocios Internacionales
         </span> -->
         
-        <h1 class="hero-title animate-fade-in-up delay-100">
+        <h1 class="hero-title">
           {hero.title} <span class="highlight">{hero.titleHighlight}</span>
         </h1>
         
-        <p class="hero-description animate-fade-in-up delay-200">
+        <p class="hero-description">
           {hero.description}
         </p>
 
-        <div class="hero-cta animate-fade-in-up delay-300">
+        <div class="hero-cta">
           <a href="/blog" class="btn btn-primary btn-lg">
             {hero.primaryButtonText}
             <svg class="btn-icon"><use href="#icon-open-book" /></svg>
@@ -38,8 +39,13 @@ const secondLatestPost = blogPosts[1];
       </article>
 
       <!-- 2. Profile / Availability Card -->
-      <article class="bento-card bento-profile animate-fade-in-up delay-100">
-        <img src={personal.profileImage} alt={personal.name} class="profile-bg-img" />
+      <article class="bento-card bento-profile">
+        <img 
+          src={personal.profileImage} 
+          alt={personal.name} 
+          class="profile-bg-img" 
+          onerror={`this.onerror=null;this.src='${fallbackImage}';`}
+        />
         <div class="profile-overlay"></div>
 
         <div class="profile-card-content">
@@ -72,7 +78,7 @@ const secondLatestPost = blogPosts[1];
       </article>
 
       <!-- 3. Latest Blog Post Card (with Image) -->
-      <a href={`/blog/${latestPost.slug}`} class="bento-card bento-blog animate-fade-in-up delay-200">
+      <a href={`/blog/${latestPost.slug}`} class="bento-card bento-blog">
         <div class="blog-header-row">
           <div class="blog-pill">{hero.latestBlogPill}</div>
           <img src={latestPost.image} alt={latestPost.title} class="blog-thumb-img" />
@@ -83,7 +89,7 @@ const secondLatestPost = blogPosts[1];
       </a>
 
       <!-- 4. Previous Blog Post Card (without Image) -->
-      <a href={`/blog/${secondLatestPost.slug}`} class="bento-card bento-blog animate-fade-in-up delay-300">
+      <a href={`/blog/${secondLatestPost.slug}`} class="bento-card bento-blog">
         <div class="blog-pill">{hero.featuredBlogPill}</div>
         <span class="blog-date">{secondLatestPost.date}</span>
         <h3>{secondLatestPost.title}</h3>

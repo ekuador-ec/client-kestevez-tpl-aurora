@@ -458,9 +458,14 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
 </style>
 
 <script>
-  // Mobile Menu Toggle
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+  // ─── Navigation Setup ────────────────────────────────────────────────────────
+  // Since this component uses transition:persist, the DOM element is kept across
+  // navigations. We run setup once, and re-attach only what needs refreshing on
+  // each page load (scroll spy sections change per page).
+
+  // ── Mobile Menu Toggle (only bind once — element persists) ──────────────────
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn') as HTMLButtonElement | null;
+  const mobileCloseBtn = document.getElementById('mobileCloseBtn') as HTMLButtonElement | null;
   const mobileNav = document.getElementById('mobileNav');
   const mobileOverlay = document.getElementById('mobileOverlay');
 
@@ -476,68 +481,80 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
     document.body.style.overflow = '';
   }
 
-  mobileMenuBtn?.addEventListener('click', openMobileNav);
-  mobileCloseBtn?.addEventListener('click', closeMobileNav);
-  mobileOverlay?.addEventListener('click', closeMobileNav);
+  // Guard against double-binding if script somehow re-executes
+  if (!(mobileMenuBtn as any)?.__navBound) {
+    if (mobileMenuBtn) (mobileMenuBtn as any).__navBound = true;
 
-  // Close on link click
-  document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', closeMobileNav);
-  });
+    mobileMenuBtn?.addEventListener('click', openMobileNav);
+    mobileCloseBtn?.addEventListener('click', closeMobileNav);
+    mobileOverlay?.addEventListener('click', closeMobileNav);
 
-  // Close on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMobileNav();
-    }
-  });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
 
-  // Theme Toggle logic
-  const themeToggle = document.getElementById('theme-toggle');
-  const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
 
-  const toggleTheme = () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const newTheme = isDark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
+    // ── Theme Toggle (bind once — persists) ──────────────────────────────────
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
 
-  themeToggle?.addEventListener('click', toggleTheme);
-  mobileThemeToggle?.addEventListener('click', toggleTheme);
+    const toggleTheme = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const newTheme = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    };
 
-  // Scroll Spy for Navigation Links
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-  const sections = document.querySelectorAll('section[id]');
-  
-  if (sections.length > 0 && navLinks.length > 0) {
-    function updateActiveLink() {
-      let currentId = '';
-      
-      sections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.35) {
-          currentId = section.getAttribute('id');
-        }
-      });
+    themeToggle?.addEventListener('click', toggleTheme);
+    mobileThemeToggle?.addEventListener('click', toggleTheme);
+  }
 
-      if (window.scrollY < 50) {
-        currentId = 'inicio';
-      }
+  // ── Scroll Spy (re-run on every page load — sections differ per page) ───────
+  function setupScrollSpy() {
+    // Always close mobile nav on navigation
+    closeMobileNav();
 
-      if (currentId) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          const href = link.getAttribute('href');
-          if (href === `/#${currentId}` || (currentId === 'inicio' && href === '/')) {
-            link.classList.add('active');
+    const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    // Remove previous scroll listener by cloning (simple approach)
+    const oldHandler = (window as any).__scrollSpyHandler;
+    if (oldHandler) window.removeEventListener('scroll', oldHandler);
+
+    if (sections.length > 0 && navLinks.length > 0) {
+      function updateActiveLink() {
+        let currentId = '';
+
+        sections.forEach(section => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.35) {
+            currentId = section.getAttribute('id') || '';
           }
         });
-      }
-    }
 
-    window.addEventListener('scroll', updateActiveLink);
-    // Ejecutar una vez al inicio
-    setTimeout(updateActiveLink, 100);
+        if (window.scrollY < 50) currentId = 'inicio';
+
+        if (currentId) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            if (href === `/#${currentId}` || (currentId === 'inicio' && href === '/')) {
+              link.classList.add('active');
+            }
+          });
+        }
+      }
+
+      (window as any).__scrollSpyHandler = updateActiveLink;
+      window.addEventListener('scroll', updateActiveLink, { passive: true });
+      setTimeout(updateActiveLink, 50);
+    }
   }
+
+  setupScrollSpy();
+  // Re-run scroll spy after every navigation (new page may have different sections)
+  document.addEventListener('astro:page-load', setupScrollSpy);
 </script>

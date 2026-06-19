@@ -1,8 +1,16 @@
 ---
 import personaData from '@/data/persona.json';
 
-const { whatsappWidget } = personaData;
+const { whatsappWidget, personal } = personaData;
 const isLeft = whatsappWidget.position === 'left';
+
+const getAvatarUrl = (avatarPath) => {
+  if (avatarPath === '/images/profile.webp') return personal.profileImage;
+  if (avatarPath === '/images/about_me.webp') return personal.aboutImage || personal.profileImage;
+  return avatarPath;
+};
+
+const getFallbackImage = (name) => `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`;
 ---
 
 <!-- Widget wrapper: anchors to content max-width boundary -->
@@ -48,7 +56,15 @@ const isLeft = whatsappWidget.position === 'left';
             aria-label={`Chatear con ${channel.name} por WhatsApp`}
           >
             <div class="wa-avatar-wrap">
-              <img src={channel.avatar} alt={channel.name} class="wa-avatar" loading="lazy" width="52" height="52" />
+              <img 
+                src={getAvatarUrl(channel.avatar)} 
+                alt={channel.name} 
+                class="wa-avatar" 
+                loading="lazy" 
+                width="52" 
+                height="52" 
+                onerror={`this.onerror=null;this.src='${getFallbackImage(channel.name)}';`}
+              />
               <span class="wa-status-dot" title="Verificando estado..."></span>
             </div>
             <div class="wa-channel-info">
@@ -68,7 +84,9 @@ const isLeft = whatsappWidget.position === 'left';
     <!-- Footer -->
     <div class="wa-footer">
       <span>⚡ Powered by</span>
-      <a href="https://ekuador.site" target="_blank" rel="noopener noreferrer">ekuador.site</a>
+      <a href={personaData.footer.designerUrl || 'https://ekuador.site'} target="_blank" rel="noopener noreferrer">
+        {personaData.footer.designerName || 'ekuador.site'}
+      </a>
     </div>
   </div>
 
@@ -130,6 +148,14 @@ const isLeft = whatsappWidget.position === 'left';
     bottom: 28px;
     z-index: 1060;
     font-family: var(--wa-font);
+    transition: opacity 0.3s ease, visibility 0.3s, transform 0.3s ease;
+  }
+
+  .wa-widget.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    pointer-events: none;
   }
 
   /* ---- Horizontal position: FAB sits just OUTSIDE the content column ----
@@ -612,7 +638,33 @@ const isLeft = whatsappWidget.position === 'left';
     updateStatuses();
     setInterval(updateStatuses, 60_000);
 
+    /* ---- Hide widget when over footer ---- */
+    function setupFooterObserver() {
+      const footer = document.querySelector('footer.footer');
+      if (!footer) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            widget.classList.add('is-hidden');
+            if (isOpen) closePanel();
+          } else {
+            widget.classList.remove('is-hidden');
+          }
+        });
+      }, {
+        root: null,
+        threshold: 0,
+        rootMargin: '0px'
+      });
+      observer.observe(footer);
+    }
+    setupFooterObserver();
+
     /* Astro view transitions support */
-    document.addEventListener('astro:page-load', updateStatuses);
+    document.addEventListener('astro:page-load', () => {
+      updateStatuses();
+      setupFooterObserver();
+    });
   })();
 </script>

@@ -1,7 +1,12 @@
 ---
 import personaData from '@/data/persona.json';
+import SocialLinks from '@/components/SocialLinks.astro';
 
-const { social, footer, personal } = personaData;
+const { personal, footer } = personaData;
+const currentYear = new Date().getFullYear();
+const copyrightText = footer.copyright.includes('{year}') 
+  ? footer.copyright.replace('{year}', currentYear.toString())
+  : footer.copyright.replace(/\b20\d{2}\b/, currentYear.toString());
 ---
 
 <footer class="footer">
@@ -19,39 +24,7 @@ const { social, footer, personal } = personaData;
             Profesional en Comercio Exterior y Negocios Internacionales con más de {personal.yearsExperience} años de experiencia.
           </p>
           <!-- Social Links -->
-          <div class="social-links">
-            {social.linkedin.active && (
-              <a href={social.linkedin.url} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
-                  <circle cx="4" cy="4" r="2"/>
-                </svg>
-              </a>
-            )}
-            {social.twitter.active && (
-              <a href={social.twitter.url} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-              </a>
-            )}
-            {social.instagram.active && (
-              <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-                </svg>
-              </a>
-            )}
-            {social.facebook.active && (
-              <a href={social.facebook.url} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-                </svg>
-              </a>
-            )}
-          </div>
+          <SocialLinks variant="link" />
         </div>
 
         <!-- Quick Links -->
@@ -111,13 +84,13 @@ const { social, footer, personal } = personaData;
   <div class="footer-bottom">
     <div class="container">
       <div class="footer-bottom-content">
-        <p class="copyright">
-          {footer.copyright}
+        <p class="copyright" id="dynamic-copyright">
+          {copyrightText}
         </p>
         <p class="designer-credit">
           {footer.designedBy} 
-          <a href={footer.designerUrl} target="_blank" rel="noopener noreferrer">
-            {footer.designerName}
+          <a href={footer.designerUrl || 'https://ekuador.site'} target="_blank" rel="noopener noreferrer">
+            {footer.designerName || 'ekuador.site'}
           </a>
         </p>
       </div>
@@ -185,34 +158,7 @@ const { social, footer, personal } = personaData;
     margin-bottom: var(--space-6);
   }
 
-  /* Social Links */
-  .social-links {
-    display: flex;
-    gap: var(--space-3);
-  }
 
-  .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: var(--color-neutral-800);
-    border-radius: var(--radius-full);
-    color: var(--color-neutral-300);
-    transition: all var(--transition-fast);
-  }
-
-  .social-link:hover {
-    background-color: var(--color-primary-500);
-    color: #ffffff;
-    transform: translateY(-2px);
-  }
-
-  .social-icon {
-    width: 18px;
-    height: 18px;
-  }
 
   /* Footer Sections */
   .footer-section {
@@ -330,3 +276,12 @@ const { social, footer, personal } = personaData;
     text-decoration: underline;
   }
 </style>
+
+<script>
+  // Script para actualizar el año dinámicamente sin necesidad de reconstruir el sitio (SSG)
+  const copyrightEl = document.getElementById('dynamic-copyright');
+  if (copyrightEl) {
+    const currentYear = new Date().getFullYear().toString();
+    copyrightEl.innerHTML = copyrightEl.innerHTML.replace(/\b20\d{2}\b/, currentYear);
+  }
+</script>
