@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import personaData from '@/data/persona.json';
+import SocialLinks from '@/components/SocialLinks.astro';
 
 const { frontmatter } = Astro.props;
 
@@ -14,9 +15,23 @@ function formatDate(dateString: string): string {
 }
 
 // Fallback values in case they are not in frontmatter
-const authorName = frontmatter.author || personaData.personal.name;
-const authorTitle = frontmatter.authorTitle || personaData.personal.title;
+const authorName = frontmatter.author || personaData.hero.profileName || personaData.personal.name;
+const authorTitle = frontmatter.authorTitle || personaData.hero.profileTitle || personaData.personal.title;
 const urlSlug = frontmatter.url ? frontmatter.url.split('/').pop() : '';
+
+// CSS view-transition-name must be a valid CSS ident — sanitize same as blog listing pages
+const rawSlug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? '';
+const coverTransitionName = `post-cover-${rawSlug.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+
+const getAuthorAvatarUrl = () => {
+  const avatarPath = frontmatter.authorAvatar || personaData.personal.profileImage;
+  if (avatarPath === '/images/profile.webp') return personaData.personal.profileImage;
+  if (avatarPath === '/images/about_me.webp') return personaData.personal.aboutImage || personaData.personal.profileImage;
+  return avatarPath;
+};
+
+const finalAvatarUrl = getAuthorAvatarUrl();
+const fallbackImage = `https://ui-avatars.com/api/?name=${encodeURIComponent(authorName)}&background=random&color=fff&size=128`;
 ---
 
 <Layout 
@@ -68,7 +83,12 @@ const urlSlug = frontmatter.url ? frontmatter.url.split('/').pop() : '';
     <div class="container">
       <div class="image-wrapper">
         {frontmatter.image ? (
-          <img src={frontmatter.image} alt={frontmatter.title} class="featured-img" />
+          <img 
+            src={frontmatter.image} 
+            alt={frontmatter.title} 
+            class="featured-img"
+            style={`view-transition-name: ${coverTransitionName}`}
+          />
         ) : (
           <div class="image-placeholder">
             <svg class="placeholder-icon">
@@ -130,8 +150,13 @@ const urlSlug = frontmatter.url ? frontmatter.url.split('/').pop() : '';
           <!-- Author Card -->
           <div class="author-card">
             <div class="author-image">
-              {frontmatter.authorAvatar ? (
-                <img src={frontmatter.authorAvatar} alt={authorName} class="author-img-custom" />
+              {finalAvatarUrl ? (
+                <img 
+                  src={finalAvatarUrl} 
+                  alt={authorName} 
+                  class="author-img-custom" 
+                  onerror={`this.onerror=null;this.src='${fallbackImage}';`}
+                />
               ) : (
                 <svg class="author-icon">
                   <use href="#icon-user" />
@@ -152,14 +177,11 @@ const urlSlug = frontmatter.url ? frontmatter.url.split('/').pop() : '';
 
           <!-- CTA Card -->
           <div class="sidebar-cta">
-            <h4 class="cta-title">¿Necesitas ayuda?</h4>
-            <p class="cta-text">Contáctame para consultas sobre Comercio Exterior.</p>
-            <a href="/contacto" class="btn btn-primary btn-sm w-full">
-              <svg class="btn-icon">
-                <use href="#icon-send" />
-              </svg>
-              Contáctame
-            </a>
+            <h4 class="cta-title">Conecta Conmigo</h4>
+            <p class="cta-text">Sígueme en mis redes sociales para más contenido exclusivo y novedades del sector.</p>
+            <div class="sidebar-socials">
+              <SocialLinks variant="pill" showWhatsapp={true} />
+            </div>
           </div>
         </aside>
       </div>
@@ -540,6 +562,11 @@ const urlSlug = frontmatter.url ? frontmatter.url.split('/').pop() : '';
     text-align: center;
   }
 
+  :global([data-theme="dark"]) .sidebar-cta {
+    background: linear-gradient(135deg, var(--bg-primary-tint) 0%, var(--bg-secondary) 100%);
+    border-color: var(--border-medium);
+  }
+
   .cta-title {
     font-size: var(--text-base);
     font-weight: var(--font-semibold);
@@ -551,6 +578,11 @@ const urlSlug = frontmatter.url ? frontmatter.url.split('/').pop() : '';
     font-size: var(--text-sm);
     color: var(--text-secondary);
     margin-bottom: var(--space-4);
+  }
+
+  .sidebar-socials {
+    display: flex;
+    justify-content: center;
   }
 
   /* Back Section */

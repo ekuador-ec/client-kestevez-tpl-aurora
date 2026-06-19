@@ -11,4 +11,6 @@ export default defineConfig({
       },
     },
   },
+  // Enable experimental View Transitions (requires Astro 3+)
+  // The <ViewTransitions /> component is added in Layout.astro
 });

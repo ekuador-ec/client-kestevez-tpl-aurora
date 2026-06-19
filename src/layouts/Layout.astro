@@ -4,6 +4,7 @@ import Footer from '@/components/Footer.astro';
 import WhatsAppWidget from '@/components/WhatsAppWidget.astro';
 import personaData from '@/data/persona.json';
 import sprite from '../../public/icons/sprite.svg?raw';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title?: string;
@@ -46,6 +47,9 @@ const {
     
     <title>{title}</title>
 
+    <!-- View Transitions -->
+    <ClientRouter />
+
     <script is:inline>
       const theme = (() => {
         if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
@@ -64,22 +68,135 @@ const {
     </script>
   </head>
   <body>
-    <!-- SVG Sprite -->
-    <Fragment set:html={sprite} />
+    <!-- SVG Sprite (persist across navigations) -->
+    <div transition:persist="svg-sprite">
+      <Fragment set:html={sprite} />
+    </div>
     
-    <!-- Navigation -->
-    <Navigation activePage={activePage} />
+    <!-- Navigation (persist: no re-render, active link updated via JS) -->
+    <Navigation activePage={activePage} transition:persist="main-nav" />
     
     <!-- Main Content -->
     <main>
       <slot />
     </main>
     
-    <!-- Footer -->
-    <Footer />
+    <!-- Footer (persist: no re-render) -->
+    <Footer transition:persist="main-footer" />
     
-    <!-- WhatsApp Widget -->
-    <WhatsAppWidget />
+    <!-- WhatsApp Widget (persist: no re-render) -->
+    <WhatsAppWidget transition:persist="whatsapp-widget" />
+
+    <!-- Scroll Animations Observer -->
+    <script>
+      const setupScrollReveal = () => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              // Stop observing once the animation has triggered
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.15, // Trigger when 15% of the element is visible
+          rootMargin: '0px 0px -50px 0px' // Slightly offset the trigger point
+        });
+
+        const elements = document.querySelectorAll('.animate-fade-in, .animate-fade-in-up, .animate-slide-in-left, .animate-slide-in-right');
+        elements.forEach((el) => observer.observe(el));
+      };
+
+      // Run on initial load
+      setupScrollReveal();
+
+      // Run on Astro view transitions
+      document.addEventListener('astro:page-load', setupScrollReveal);
+    </script>
+
+    <!-- Smooth Scroll for in-page anchor links (footer nav, section links) -->
+    <script>
+      function setupSmoothScroll() {
+        document.querySelectorAll('a[href]').forEach((anchor) => {
+          // Skip if already has a listener (transition:persist keeps DOM)
+          if ((anchor as any).__smoothScrollBound) return;
+          (anchor as any).__smoothScrollBound = true;
+
+          anchor.addEventListener('click', (e) => {
+            const href = (anchor as HTMLAnchorElement).getAttribute('href') || '';
+
+            // Handle pure hash anchors: #section
+            if (href.startsWith('#')) {
+              const target = document.querySelector(href);
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.pushState(null, '', href);
+              }
+              return;
+            }
+
+            // Handle cross-page anchors from footer like /#sobre-mi
+            // If current page is '/' and href is '/#section', scroll smoothly
+            const currentPath = window.location.pathname;
+            if (href.startsWith('/#') && currentPath === '/') {
+              const hash = href.slice(1); // '#section'
+              const target = document.querySelector(hash);
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.pushState(null, '', hash);
+              }
+            }
+          });
+        });
+
+        // Scroll-to-top for footer logo
+        const footerLogo = document.querySelector('.footer-logo[href="/"]');
+        if (footerLogo && !(footerLogo as any).__scrollTopBound) {
+          (footerLogo as any).__scrollTopBound = true;
+          footerLogo.addEventListener('click', (e) => {
+            if (window.location.pathname === '/') {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+      }
+
+      setupSmoothScroll();
+      // Re-run after each navigation to catch new links in the new page content
+      document.addEventListener('astro:page-load', setupSmoothScroll);
+    </script>
+
+    <!-- Update navbar active state after each navigation (header persists, doesn't re-render) -->
+    <script>
+      function updateNavActiveState() {
+        const path = window.location.pathname;
+        const allNavLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+        allNavLinks.forEach((link) => {
+          const href = link.getAttribute('href') || '';
+          link.classList.remove('active');
+
+          // Active: home
+          if (path === '/' && href === '/') {
+            link.classList.add('active');
+          }
+          // Active: blog
+          else if (path.startsWith('/blog') && href === '/blog') {
+            link.classList.add('active');
+          }
+          // Active: contacto
+          else if (path.startsWith('/contacto') && href === '/contacto') {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      // Run after every page swap (header persists, so we must manually update)
+      document.addEventListener('astro:page-load', updateNavActiveState);
+    </script>
   </body>
 </html>
 
