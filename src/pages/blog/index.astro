@@ -8,6 +8,10 @@ const globResult = import.meta.glob('./*.md', { eager: true });
 const posts = Object.values(globResult) as any[];
 const blogPosts = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf() - new Date(a.frontmatter.date).valueOf());
 
+// CSS view-transition-name must be a valid CSS ident — no dots, slashes, etc.
+const vtSlug = (url: string) =>
+  `post-cover-${url.split('/').pop()!.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
   return date.toLocaleDateString('es-ES', {
@@ -105,7 +109,12 @@ const categories = [...new Set(blogPosts.map(post => post.frontmatter.category))
                 <a href={post.url} class="post-link">
                   <div class="post-image">
                     {post.frontmatter.image ? (
-                      <img src={post.frontmatter.image} alt={post.frontmatter.title} class="post-img" />
+                      <img 
+                        src={post.frontmatter.image} 
+                        alt={post.frontmatter.title} 
+                        class="post-img"
+                        style={`view-transition-name: ${vtSlug(post.url)}`}
+                      />
                     ) : (
                       <div class="image-placeholder">
                         <svg class="placeholder-icon">

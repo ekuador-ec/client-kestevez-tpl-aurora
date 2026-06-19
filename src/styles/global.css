@@ -798,20 +798,38 @@ a:hover {
 }
 
 /* Animation Utilities */
-.animate-fade-in {
-  animation: fadeIn var(--transition-base) ease-out;
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp var(--transition-base) ease-out;
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft var(--transition-base) ease-out;
-}
-
+.animate-fade-in,
+.animate-fade-in-up,
+.animate-slide-in-left,
 .animate-slide-in-right {
-  animation: slideInRight var(--transition-base) ease-out;
+  opacity: 0;
+}
+
+.animate-fade-in.is-visible {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in-up.is-visible {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-left.is-visible {
+  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right.is-visible {
+  animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-slide-in-left,
+  .animate-slide-in-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .animate-float {
@@ -908,5 +926,54 @@ a:hover {
   .section {
     padding: 20pt 0;
     page-break-inside: avoid;
+  }
+}
+
+/* ==========================================
+   VIEW TRANSITIONS API
+   ========================================== */
+
+/* ─── Page content fade: used for root (page-level transition) ─── */
+@keyframes vt-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes vt-slide-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ─── Root: page content fade + slide ─── */
+::view-transition-old(root) {
+  animation: vt-slide-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-slide-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Shared element morph (zoom effect) ─────────────────────────────────────
+   The browser's ::view-transition-group automatically interpolates the element's
+   position AND size from old → new. That's the zoom.
+   Card img (small, in-grid) → Hero img (full-width, top-of-page) = zoom-expand.
+   Going back reverses it = zoom-shrink.
+   We ONLY set the timing — do NOT override old/new pseudo-element sizing.
+   ──────────────────────────────────────────────────────────────────────────── */
+::view-transition-group(*) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Reduce motion: disable everything */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
   }
 }
