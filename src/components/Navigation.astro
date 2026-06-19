@@ -78,10 +78,10 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
 </header>
 
 <!-- Mobile Nav Overlay -->
-<div class="mobile-nav-overlay" id="mobileOverlay"></div>
+<div class="mobile-nav-overlay" id="mobileOverlay" transition:persist="mobile-overlay"></div>
 
   <!-- Mobile Navigation -->
-  <div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav" id="mobileNav" transition:persist="mobile-nav">
     <div class="mobile-nav-header">
       <a href="/" class="logo">
         <span class="logo-text">{personal.name.split(' ')[0]}</span>
@@ -458,22 +458,9 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
 </style>
 
 <script>
-  // ─── Navigation Setup ────────────────────────────────────────────────────────
-  // Since this component uses transition:persist, the DOM element is kept across
-  // navigations. We run setup once, and re-attach only what needs refreshing on
-  // each page load (scroll spy sections change per page).
-
-  // ── Mobile Menu Toggle (only bind once — element persists) ──────────────────
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn') as HTMLButtonElement | null;
-  const mobileCloseBtn = document.getElementById('mobileCloseBtn') as HTMLButtonElement | null;
-  const mobileNav = document.getElementById('mobileNav');
-  const mobileOverlay = document.getElementById('mobileOverlay');
-
-  function openMobileNav() {
-    mobileNav?.classList.add('open');
-    mobileOverlay?.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
+  // ─── Variables globales al módulo ──────────────────────────────────────────
+  let mobileNav: HTMLElement | null = null;
+  let mobileOverlay: HTMLElement | null = null;
 
   function closeMobileNav() {
     mobileNav?.classList.remove('open');
@@ -481,26 +468,56 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
     document.body.style.overflow = '';
   }
 
-  // Guard against double-binding if script somehow re-executes
-  if (!(mobileMenuBtn as any)?.__navBound) {
-    if (mobileMenuBtn) (mobileMenuBtn as any).__navBound = true;
+  function openMobileNav() {
+    mobileNav?.classList.add('open');
+    mobileOverlay?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
 
-    mobileMenuBtn?.addEventListener('click', openMobileNav);
-    mobileCloseBtn?.addEventListener('click', closeMobileNav);
-    mobileOverlay?.addEventListener('click', closeMobileNav);
-
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', closeMobileNav);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMobileNav();
-    });
-
-    // ── Theme Toggle (bind once — persists) ──────────────────────────────────
+  function setupNavigation() {
+    // 1. Refrescar referencias al DOM (por si cambiaron de página)
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    mobileNav = document.getElementById('mobileNav');
+    mobileOverlay = document.getElementById('mobileOverlay');
     const themeToggle = document.getElementById('theme-toggle');
     const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
 
+    // 2. Botón menú hamburguesa
+    if (mobileMenuBtn && !(mobileMenuBtn as any).__bound) {
+      (mobileMenuBtn as any).__bound = true;
+      mobileMenuBtn.addEventListener('click', openMobileNav);
+    }
+
+    // 3. Cerrar menú desde el botón de cerrar
+    if (mobileCloseBtn && !(mobileCloseBtn as any).__bound) {
+      (mobileCloseBtn as any).__bound = true;
+      mobileCloseBtn.addEventListener('click', closeMobileNav);
+    }
+
+    // 4. Cerrar menú desde el fondo oscuro
+    if (mobileOverlay && !(mobileOverlay as any).__bound) {
+      (mobileOverlay as any).__bound = true;
+      mobileOverlay.addEventListener('click', closeMobileNav);
+    }
+
+    // 5. Cerrar al pulsar cualquier link móvil
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      if (!(link as any).__bound) {
+        (link as any).__bound = true;
+        link.addEventListener('click', closeMobileNav);
+      }
+    });
+
+    // 6. Cerrar con la tecla Escape (evento global a window/document)
+    if (!(window as any).__escBound) {
+      (window as any).__escBound = true;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMobileNav();
+      });
+    }
+
+    // 7. Configurar Botones de Tema
     const toggleTheme = () => {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const newTheme = isDark ? 'light' : 'dark';
@@ -508,26 +525,32 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
       localStorage.setItem('theme', newTheme);
     };
 
-    themeToggle?.addEventListener('click', toggleTheme);
-    mobileThemeToggle?.addEventListener('click', toggleTheme);
+    if (themeToggle && !(themeToggle as any).__bound) {
+      (themeToggle as any).__bound = true;
+      themeToggle.addEventListener('click', toggleTheme);
+    }
+
+    if (mobileThemeToggle && !(mobileThemeToggle as any).__bound) {
+      (mobileThemeToggle as any).__bound = true;
+      mobileThemeToggle.addEventListener('click', toggleTheme);
+    }
   }
 
-  // ── Scroll Spy (re-run on every page load — sections differ per page) ───────
+  // ── Scroll Spy ────────────────────────────────────────────────────────────
   function setupScrollSpy() {
-    // Always close mobile nav on navigation
+    // Siempre cerramos el menú móvil si hay navegación
     closeMobileNav();
 
     const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
     const sections = document.querySelectorAll('section[id]');
 
-    // Remove previous scroll listener by cloning (simple approach)
+    // Eliminar el event listener del scroll anterior si existe
     const oldHandler = (window as any).__scrollSpyHandler;
     if (oldHandler) window.removeEventListener('scroll', oldHandler);
 
     if (sections.length > 0 && navLinks.length > 0) {
       function updateActiveLink() {
         let currentId = '';
-
         sections.forEach(section => {
           const rect = section.getBoundingClientRect();
           if (rect.top <= window.innerHeight * 0.35) {
@@ -554,7 +577,9 @@ const whatsappLink = `https://wa.me/${personal.whatsapp}`;
     }
   }
 
-  setupScrollSpy();
-  // Re-run scroll spy after every navigation (new page may have different sections)
-  document.addEventListener('astro:page-load', setupScrollSpy);
+  // Ejecutar en la primera carga y en cada navegación de View Transitions
+  document.addEventListener('astro:page-load', () => {
+    setupNavigation();
+    setupScrollSpy();
+  });
 </script>

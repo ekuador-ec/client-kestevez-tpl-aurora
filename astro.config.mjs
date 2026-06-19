@@ -1,16 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import path from 'path';
 
 // https://astro.build/config
-export default defineConfig({
-  vite: {
-    resolve: {
-      alias: {
-        '@': path.resolve('./src'),
-      },
-    },
-  },
-  // Enable experimental View Transitions (requires Astro 3+)
-  // The <ViewTransitions /> component is added in Layout.astro
-});
+export default defineConfig({});

@@ -487,37 +487,45 @@ const { experience } = personaData;
 </style>
 
 <script>
-  // Intersection Observer for scroll animations
-  const observerOptions = {
-    threshold: 0.2,
-    rootMargin: '0px 0px -50px 0px'
-  };
+  function setupExperience() {
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, observerOptions);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
 
-  document.querySelectorAll('.timeline-item').forEach((item) => {
-    observer.observe(item);
-  });
-
-  // Accordion Logic
-  document.querySelectorAll('.timeline-summary').forEach((summary) => {
-    summary.addEventListener('click', () => {
-      const item = summary.closest('.timeline-item');
-      item.classList.toggle('is-expanded');
+    document.querySelectorAll('.timeline-item').forEach((item) => {
+      observer.observe(item);
     });
 
-    // Keyboard accessibility for the accordion
-    summary.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        summary.click();
-      }
+    // Accordion Logic
+    document.querySelectorAll('.timeline-summary').forEach((summary) => {
+      if ((summary as any).__accordionBound) return;
+      (summary as any).__accordionBound = true;
+
+      summary.addEventListener('click', () => {
+        const item = summary.closest('.timeline-item');
+        item?.classList.toggle('is-expanded');
+      });
+
+      // Keyboard accessibility for the accordion
+      summary.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          (summary as HTMLElement).click();
+        }
+      });
     });
-  });
+  }
+
+  // Ejecutar al cargar la página inicialmente y después de cada view transition
+  document.addEventListener('astro:page-load', setupExperience);
 </script>

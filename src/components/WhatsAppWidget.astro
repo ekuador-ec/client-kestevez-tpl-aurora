@@ -552,59 +552,79 @@ const getFallbackImage = (name) => `https://api.dicebear.com/7.x/avataaars/svg?s
 </style>
 
 <script>
-  (function () {
+  let footerObserver = null;
+
+  function initWhatsAppWidget() {
     const widget  = document.getElementById('wa-widget');
     const popover = document.getElementById('wa-popover');
     const fab     = document.getElementById('wa-fab');
     const backdrop = document.getElementById('wa-backdrop');
     if (!widget || !popover || !fab || !backdrop) return;
 
-    /* ---- Toggle open/close ---- */
-    let isOpen = false;
+    // Only attach event listeners once per widget instance
+    if (!widget.dataset.waInit) {
+      widget.dataset.waInit = 'true';
 
-    function openPanel() {
-      isOpen = true;
-      widget.classList.add('is-open');
-      fab.setAttribute('aria-expanded', 'true');
-      popover.setAttribute('aria-hidden', 'false');
-      updateStatuses();
-    }
+      let isOpen = false;
 
-    function closePanel() {
-      isOpen = false;
-      widget.classList.remove('is-open');
-      fab.setAttribute('aria-expanded', 'false');
-      popover.setAttribute('aria-hidden', 'true');
-    }
-
-    fab.addEventListener('click', () => {
-      isOpen ? closePanel() : openPanel();
-    });
-
-    /* Close when clicking outside (desktop) or on backdrop (mobile) */
-    document.addEventListener('click', (e) => {
-      if (isOpen && !widget.contains(e.target)) {
-        closePanel();
+      function openPanel() {
+        isOpen = true;
+        const currentWidget = document.getElementById('wa-widget');
+        const currentFab = document.getElementById('wa-fab');
+        const currentPopover = document.getElementById('wa-popover');
+        if (currentWidget) currentWidget.classList.add('is-open');
+        if (currentFab) currentFab.setAttribute('aria-expanded', 'true');
+        if (currentPopover) currentPopover.setAttribute('aria-hidden', 'false');
+        updateStatuses();
       }
-    });
 
-    backdrop.addEventListener('click', closePanel);
+      function closePanel() {
+        isOpen = false;
+        const currentWidget = document.getElementById('wa-widget');
+        const currentFab = document.getElementById('wa-fab');
+        const currentPopover = document.getElementById('wa-popover');
+        if (currentWidget) currentWidget.classList.remove('is-open');
+        if (currentFab) currentFab.setAttribute('aria-expanded', 'false');
+        if (currentPopover) currentPopover.setAttribute('aria-hidden', 'true');
+      }
 
-    /* Close on Escape */
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen) closePanel();
-    });
+      fab.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent immediate bubbling to document
+        isOpen ? closePanel() : openPanel();
+      });
+
+      // Close when clicking outside
+      document.addEventListener('click', (e) => {
+        const currentWidget = document.getElementById('wa-widget');
+        if (isOpen && currentWidget && !currentWidget.contains(e.target)) {
+          closePanel();
+        }
+      });
+
+      backdrop.addEventListener('click', closePanel);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) closePanel();
+      });
+
+      // Set global interval for statuses so it doesn't leak on page transitions
+      if (!window.__waInterval) {
+        window.__waInterval = setInterval(updateStatuses, 60_000);
+      }
+    }
 
     /* ---- Status calculation ---- */
     function updateStatuses() {
-      const channels = popover.querySelectorAll('.wa-channel');
+      const currentPopover = document.getElementById('wa-popover');
+      if (!currentPopover) return;
+      const channels = currentPopover.querySelectorAll('.wa-channel');
       if (!channels.length) return;
 
-      const now       = new Date();
-      const day       = now.getDay();
-      const hh        = now.getHours().toString().padStart(2, '0');
-      const mm        = now.getMinutes().toString().padStart(2, '0');
-      const timeNow   = `${hh}:${mm}`;
+      const now = new Date();
+      const day = now.getDay();
+      const hh  = now.getHours().toString().padStart(2, '0');
+      const mm  = now.getMinutes().toString().padStart(2, '0');
+      const timeNow = `${hh}:${mm}`;
 
       channels.forEach(ch => {
         const raw = ch.getAttribute('data-schedule');
@@ -634,22 +654,26 @@ const getFallbackImage = (name) => `https://api.dicebear.com/7.x/avataaars/svg?s
       });
     }
 
-    /* Run on load and every minute */
-    updateStatuses();
-    setInterval(updateStatuses, 60_000);
-
     /* ---- Hide widget when over footer ---- */
     function setupFooterObserver() {
+      const currentWidget = document.getElementById('wa-widget');
       const footer = document.querySelector('footer.footer');
-      if (!footer) return;
+      if (!currentWidget || !footer) return;
 
-      const observer = new IntersectionObserver((entries) => {
+      if (footerObserver) {
+        footerObserver.disconnect();
+      }
+
+      footerObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            widget.classList.add('is-hidden');
-            if (isOpen) closePanel();
+            currentWidget.classList.add('is-hidden');
+            if (currentWidget.classList.contains('is-open')) {
+              const currentBackdrop = document.getElementById('wa-backdrop');
+              if (currentBackdrop) currentBackdrop.click(); // close safely
+            }
           } else {
-            widget.classList.remove('is-hidden');
+            currentWidget.classList.remove('is-hidden');
           }
         });
       }, {
@@ -657,14 +681,16 @@ const getFallbackImage = (name) => `https://api.dicebear.com/7.x/avataaars/svg?s
         threshold: 0,
         rootMargin: '0px'
       });
-      observer.observe(footer);
+      footerObserver.observe(footer);
     }
-    setupFooterObserver();
 
-    /* Astro view transitions support */
-    document.addEventListener('astro:page-load', () => {
-      updateStatuses();
-      setupFooterObserver();
-    });
-  })();
+    updateStatuses();
+    setupFooterObserver();
+  }
+
+  // Initialize on first load
+  initWhatsAppWidget();
+
+  // Re-initialize safely on Astro View Transitions
+  document.addEventListener('astro:page-load', initWhatsAppWidget);
 </script>

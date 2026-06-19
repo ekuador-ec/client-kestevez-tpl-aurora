@@ -71,7 +71,7 @@ const carouselSkills = [...skills, ...skills];
 
 <script>
   // El script debe correr en el cliente (Astro lo hace por defecto con las etiquetas script normales)
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('astro:page-load', () => {
     const track = document.getElementById('carousel-track');
     if (!track) return;
     
