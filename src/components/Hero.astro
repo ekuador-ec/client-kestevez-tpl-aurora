@@ -157,12 +157,16 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
+    text-align: center;
     background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-gradient-start) 100%);
   }
 
   @media (min-width: 768px) {
     .bento-main {
       grid-column: span 2;
+      align-items: flex-start;
+      text-align: left;
     }
   }
   @media (min-width: 1024px) {
@@ -214,17 +218,18 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
 
   .hero-cta {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
     gap: var(--space-4);
+    width: 100%;
   }
   @media (min-width: 640px) {
     .hero-cta {
-      flex-wrap: nowrap;
+      flex-direction: row;
+      width: auto;
     }
     .hero-cta .btn {
       white-space: nowrap;
+      width: auto;
     }
   }
 
@@ -501,8 +506,22 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
     text-decoration: none;
     transition: all var(--transition-fast);
     cursor: pointer;
+    width: 100%;
   }
-  .btn-lg { height: 56px; font-size: var(--text-lg); padding: 0 var(--space-6); }
+
+  .btn-lg { 
+    height: 48px; 
+    font-size: var(--text-base); 
+    padding: 0 var(--space-4); 
+  }
+
+  @media (min-width: 768px) {
+    .btn-lg { 
+      height: 56px; 
+      font-size: var(--text-lg); 
+      padding: 0 var(--space-6); 
+    }
+  }
   .btn-primary { background-color: var(--color-primary-600); color: var(--text-inverse); }
   .btn-primary:hover { background-color: var(--color-primary-700); }
   .btn-secondary { background-color: transparent; border: 2px solid var(--color-neutral-300); color: var(--text-primary); }
