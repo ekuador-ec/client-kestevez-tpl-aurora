@@ -7,13 +7,14 @@ const { personal } = personaData;
 ---
 
 <Layout 
-  title="Contacto | Karina Estévez - Comercio Exterior"
-  description="¿Necesitas ayuda con tu operación de Comercio Exterior? Contáctame y conversemos sobre cómo puedo contribuir al éxito de tu empresa."
+  title={`Contacto | ${personal.name}`}
+  description="¿Quieres trabajar conmigo o tienes alguna pregunta? Contáctame y conversemos sobre cómo puedo contribuir al éxito de tu proyecto."
   activePage="contacto"
 >
   <!-- Page Hero — exclusive to /contacto -->
   <header class="contact-page-hero">
-    <div class="container">
+    <div class="hero-grid-overlay"></div>
+    <div class="container" style="position: relative; z-index: 1;">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/" class="breadcrumb-link">Inicio</a>
@@ -160,10 +161,20 @@ const { personal } = personaData;
   }
 
   .page-hero-highlight {
-    background: linear-gradient(120deg, var(--color-primary-500), var(--color-secondary-500));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    display: inline-block;
+    padding: 0.1em 0.3em;
+    margin-top: 0.1em;
+    margin-bottom: 0.1em;
+    margin-left: -0.3em; /* Aligns text with the line above */
+    color: var(--color-primary-700);
+    background: linear-gradient(120deg, rgba(59, 130, 246, 0.12), rgba(13, 148, 136, 0.12));
+    border-radius: var(--radius-sm);
+    font-style: italic;
+  }
+
+  :global([data-theme="dark"]) .page-hero-highlight {
+    color: var(--color-primary-300);
+    background: linear-gradient(120deg, rgba(59, 130, 246, 0.2), rgba(13, 148, 136, 0.2));
   }
 
   .page-hero-sub {
