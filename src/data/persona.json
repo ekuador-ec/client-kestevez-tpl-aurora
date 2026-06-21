@@ -11,7 +11,8 @@
     "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "heroStatement": "Empoderando negocios a través de la innovación y la estrategia",
     "profileImage": "https://i.postimg.cc/15WMmz8L/profile-demo-t01.webp",
-    "aboutImage": "https://i.postimg.cc/hPCMDGXk/about-me-demo-t01.webp"
+    "aboutImage": "https://i.postimg.cc/hPCMDGXk/about-me-demo-t01.webp",
+    "cvDownloadName": "CV_Aureliano_Buendia.pdf"
   },
   "hero": {
     "title": "Domina tu Área de",
@@ -96,30 +97,6 @@
     "title": "Perspectivas Profesionales",
     "description": "Artículos sobre tendencias de la industria, consejos profesionales y perspectivas."
   },
-  "blogPosts": [
-    {
-      "id": 1,
-      "slug": "example-post-1",
-      "title": "Artículo de Ejemplo: Tendencias en 2024",
-      "excerpt": "Un breve resumen del contenido del artículo del blog para atraer a los lectores a hacer clic y leer el artículo completo.",
-      "date": "2024-01-01",
-      "readTime": "5 min",
-      "category": "Industria",
-      "featured": true,
-      "image": "/images/blog/example-post.jpg"
-    },
-    {
-      "id": 2,
-      "slug": "example-post-2",
-      "title": "Artículo de Ejemplo: El Futuro del Trabajo",
-      "excerpt": "Otro breve resumen del segundo artículo del blog para asegurar que la sección principal se renderice correctamente.",
-      "date": "2024-02-15",
-      "readTime": "4 min",
-      "category": "Logística",
-      "featured": false,
-      "image": "/images/blog/example-post-2.jpg"
-    }
-  ],
   "contact": {
     "headline": "¿Necesitas ayuda con tu próximo proyecto?",
     "subheadline": "Contáctame y hablemos sobre cómo podemos trabajar juntos.",
@@ -129,7 +106,7 @@
     "alternativeContact": "O contáctame directamente:"
   },
   "footer": {
-    "copyright": "© 2024 Aureliano Buendia. Todos los derechos reservados.",
+    "copyright": "Aureliano Buendia. Todos los derechos reservados.",
     "designedBy": "Diseñado y desarrollado por",
     "designerUrl": "https://example.com",
     "designerName": ""

@@ -1,14 +1,27 @@
 ---
 import personaData from '@/data/persona.json';
+import { getPostSlug, getVtSlug } from '@/utils/blog';
+import { getCollection } from 'astro:content';
 
-const { personal, social, blogPosts, hero } = personaData;
-const latestPost = blogPosts[0];
-const secondLatestPost = blogPosts[1];
+const { personal, social, hero } = personaData;
+
+// Leer posts reales desde Content Collections
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) =>
+  new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+);
+
+// El más reciente por fecha
+const latestPost = sortedPosts[0];
+// El destacado más reciente (featured: true), fallback al segundo post
+const featuredPost = sortedPosts.find(p => p.data.featured) || sortedPosts[1];
+
 const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(personal.name)}`;
 ---
 
-<section id="inicio" class="hero-bento">
-  <div class="container">
+<section class="hero" id="inicio">
+  <div class="hero-grid-overlay"></div>
+  <div class="container" style="position: relative; z-index: 1;">
     <div class="bento-grid">
       
       <!-- 1. Main Intro Card -->
@@ -70,7 +83,7 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
                 <svg class="btn-icon"><use href="#icon-twitter" /></svg>
               </a>
             )}
-            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Descargar CV">
+            <a href="/cv.pdf" download={personal.cvDownloadName} target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Descargar CV">
               <svg class="btn-icon"><use href="#icon-file-text" /></svg>
             </a>
           </div>
@@ -78,22 +91,22 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
       </article>
 
       <!-- 3. Latest Blog Post Card (with Image) -->
-      <a href={`/blog/${latestPost.slug}`} class="bento-card bento-blog">
+      <a href={`/blog/${getPostSlug(latestPost.id)}`} class="bento-card bento-blog">
         <div class="blog-header-row">
           <div class="blog-pill">{hero.latestBlogPill}</div>
-          <img src={latestPost.image} alt={latestPost.title} class="blog-thumb-img" />
+          <img src={latestPost.data.image} alt={latestPost.data.title} class="blog-thumb-img" />
         </div>
-        <h3>{latestPost.title}</h3>
-        <p>{latestPost.excerpt.substring(0, 70)}...</p>
+        <h3>{latestPost.data.title}</h3>
+        <p>{latestPost.data.excerpt.substring(0, 70)}...</p>
         <span class="read-more">{hero.readMoreText} <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
       </a>
 
-      <!-- 4. Previous Blog Post Card (without Image) -->
-      <a href={`/blog/${secondLatestPost.slug}`} class="bento-card bento-blog">
+      <!-- 4. Featured Blog Post Card (without Image) -->
+      <a href={`/blog/${getPostSlug(featuredPost.id)}`} class="bento-card bento-blog">
         <div class="blog-pill">{hero.featuredBlogPill}</div>
-        <span class="blog-date">{secondLatestPost.date}</span>
-        <h3>{secondLatestPost.title}</h3>
-        <p>{secondLatestPost.excerpt.substring(0, 80)}...</p>
+        <span class="blog-date">{featuredPost.data.date}</span>
+        <h3>{featuredPost.data.title}</h3>
+        <p>{featuredPost.data.excerpt.substring(0, 80)}...</p>
         <span class="read-more">{hero.readMoreText} <svg class="icon-arrow"><use href="#icon-arrow-right" /></svg></span>
       </a>
       
@@ -102,10 +115,10 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
 </section>
 
 <style>
-  .hero-bento {
+  .hero {
+    position: relative;
     padding: calc(var(--nav-height) + var(--space-8)) 0 var(--space-16);
     background-color: var(--bg-primary);
-    position: relative;
     overflow: hidden;
   }
 
@@ -202,12 +215,7 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
     margin-bottom: var(--space-4);
   }
 
-  .highlight {
-    background: linear-gradient(120deg, var(--color-primary-500), var(--color-accent-500));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    /* display: inline-block; */
-  }
+
 
   .hero-description {
     font-size: var(--text-lg);
@@ -332,6 +340,7 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
     color: #ffffff !important;
     box-sizing: border-box;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    text-align: center;
   }
 
   .profile-card-header {
@@ -345,6 +354,7 @@ const fallbackImage = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeU
     margin: 0;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
   }
 
