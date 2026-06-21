@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import MarkdownPostLayout from '@/layouts/MarkdownPostLayout.astro';
+import { getPostSlug } from '@/utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post.id) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const cleanSlug = getPostSlug(post.id);
+---
+
+<MarkdownPostLayout frontmatter={{...post.data, url: `/blog/${cleanSlug}`}}>
+  <Content />
+</MarkdownPostLayout>

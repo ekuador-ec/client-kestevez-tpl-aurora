@@ -1,0 +1,471 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import personaData from '@/data/persona.json';
+import { getCollection } from 'astro:content';
+import { getPostSlug, getVtSlug } from '@/utils/blog';
+
+const { blog, personal } = personaData;
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+const featuredPosts = sortedPosts.filter(post => post.data.featured);
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('es-ES', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+}
+---
+
+<Layout
+  title={`Artículos Destacados | ${personal.name}`}
+  description={`Los mejores artículos seleccionados sobre ${blog.title}. Contenido de alto valor para profesionales y empresas.`}
+  activePage="blog"
+>
+  <!-- Hero Section -->
+  <section class="blog-hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="container" style="position: relative; z-index: 1;">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-link">Inicio</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="/blog" class="breadcrumb-link">Blog</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Destacados</span>
+      </nav>
+
+      <div class="hero-content">
+        <h1 class="hero-title"><span class="highlight-subtle">Artículos Destacados</span></h1>
+        <p class="hero-subtitle">
+          Una selección de los mejores artículos sobre {blog.title}. Contenido de alto impacto elegido especialmente para ti.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Posts Grid -->
+  <section class="featured-content section">
+    <div class="container">
+
+      {featuredPosts.length === 0 ? (
+        <div class="empty-state">
+          <svg class="empty-icon"><use href="#icon-file-text" /></svg>
+          <p class="empty-text">Aún no hay artículos destacados.</p>
+          <a href="/blog" class="btn btn-primary">Ver todos los artículos</a>
+        </div>
+      ) : (
+        <>
+          <div class="results-header">
+            <p class="results-count">
+              <span class="count-number">{featuredPosts.length}</span>
+              {featuredPosts.length === 1 ? 'artículo destacado' : 'artículos destacados'}
+            </p>
+          </div>
+
+          <div class="posts-grid">
+            {featuredPosts.map((post) => (
+              <article class="post-card">
+                <a href={`/blog/${getPostSlug(post.id)}`} class="post-link">
+                  <div class="post-image">
+                    {post.data.image ? (
+                      <img
+                        src={post.data.image}
+                        alt={post.data.title}
+                        class="post-img"
+                        style={`view-transition-name: ${getVtSlug(post.id)}`}
+                      />
+                    ) : (
+                      <div class="image-placeholder">
+                        <svg class="placeholder-icon">
+                          <use href="#icon-file-text" />
+                        </svg>
+                      </div>
+                    )}
+                    <span class="post-category-badge">{post.data.category}</span>
+                    <span class="post-featured-badge">
+                      <svg class="featured-icon"><use href="#icon-star" /></svg>
+                      Destacado
+                    </span>
+                  </div>
+                  <div class="post-content">
+                    <div class="post-meta">
+                      <span class="post-date">{formatDate(post.data.date)}</span>
+                      <span class="meta-divider">•</span>
+                      <span class="post-read-time">{post.data.readTime}</span>
+                    </div>
+                    <h2 class="post-title">{post.data.title}</h2>
+                    <p class="post-excerpt">{post.data.excerpt}</p>
+                    <span class="read-more">
+                      Leer artículo
+                      <svg class="arrow-icon">
+                        <use href="#icon-arrow-right" />
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
+
+      <!-- Back to blog -->
+      <div class="back-cta">
+        <a href="/blog" class="btn btn-outline btn-lg">
+          <svg class="btn-icon"><use href="#icon-arrow-left" /></svg>
+          Ver todos los artículos
+        </a>
+      </div>
+
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .blog-hero {
+    position: relative;
+    padding: calc(var(--nav-height) + var(--space-12)) 0 var(--space-12);
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    text-align: center;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+  }
+
+  .breadcrumb-link {
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--color-primary-600);
+  }
+
+  .breadcrumb-sep {
+    color: var(--border-strong);
+  }
+
+  .breadcrumb-current {
+    color: var(--color-primary-600);
+    font-weight: var(--font-medium);
+  }
+
+  .badge-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: var(--text-5xl);
+    }
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Content section */
+  .featured-content {
+    background-color: var(--bg-primary);
+  }
+
+  .results-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .results-count {
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    margin: 0;
+  }
+
+  .count-number {
+    font-weight: var(--font-bold);
+    color: var(--color-primary-600);
+  }
+
+  /* Posts grid */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  @media (min-width: 640px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .posts-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Post card */
+  .post-card {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-base);
+  }
+
+  .post-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .post-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-image {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #f59e0b22 0%, var(--color-primary-100) 100%);
+  }
+
+  .post-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .placeholder-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--color-primary-300);
+  }
+
+  .post-category-badge {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--bg-primary);
+    color: var(--color-primary-600);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-full);
+  }
+
+  :global([data-theme="dark"]) .post-category-badge {
+    background-color: var(--bg-tertiary);
+    color: var(--color-primary-300);
+  }
+
+  .post-featured-badge {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-full);
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  }
+
+  .featured-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .post-content {
+    padding: var(--space-5);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+  }
+
+  .meta-divider {
+    color: var(--color-neutral-300);
+  }
+
+  .post-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+    line-height: var(--leading-snug);
+    text-align: left;
+  }
+
+  .post-excerpt {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-primary-600);
+    transition: gap var(--transition-fast);
+  }
+
+  :global([data-theme="dark"]) .read-more {
+    color: var(--color-primary-400);
+  }
+
+  .post-card:hover .read-more {
+    gap: var(--space-3);
+  }
+
+  .arrow-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: var(--space-16) 0;
+  }
+
+  .empty-icon {
+    width: 64px;
+    height: 64px;
+    color: var(--text-tertiary);
+    margin: 0 auto var(--space-4);
+    display: block;
+  }
+
+  .empty-text {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-8);
+  }
+
+  /* Back CTA */
+  .back-cta {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-neutral-100);
+  }
+
+  :global([data-theme="dark"]) .back-cta {
+    border-color: var(--color-neutral-800);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-6);
+    height: 48px;
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-medium);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+  }
+
+  .btn-lg {
+    height: 56px;
+    font-size: var(--text-base);
+    padding: 0 var(--space-8);
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary-600);
+    color: var(--text-inverse);
+    border: 2px solid transparent;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-700);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--color-neutral-300);
+    color: var(--text-primary);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-primary-500);
+    color: var(--color-primary-600);
+    background-color: var(--color-primary-50);
+  }
+
+  :global([data-theme="dark"]) .btn-outline {
+    border-color: var(--color-neutral-600);
+  }
+
+  :global([data-theme="dark"]) .btn-outline:hover {
+    border-color: var(--color-primary-400);
+    color: var(--color-primary-400);
+    background-color: rgba(37, 99, 235, 0.1);
+  }
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+</style>

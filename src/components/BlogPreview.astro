@@ -1,18 +1,17 @@
 ---
 import personaData from '@/data/persona.json';
+import { getCollection } from 'astro:content';
+import { getPostSlug, getVtSlug } from '@/utils/blog';
 
 const { blog } = personaData;
 
-const globResult = import.meta.glob('../pages/blog/*.md', { eager: true });
-const posts = Object.values(globResult) as any[];
-const sortedPosts = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf() - new Date(a.frontmatter.date).valueOf());
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
 
-const featuredPost = sortedPosts.find(post => post.frontmatter.featured);
-const otherPosts = sortedPosts.filter(post => post.url !== featuredPost?.url);
+const featuredPost = sortedPosts.find(post => post.data.featured);
+const otherPosts = sortedPosts.filter(post => post.id !== featuredPost?.id);
 
-// CSS view-transition-name must be a valid CSS ident — no dots, slashes, etc.
-const vtSlug = (url: string) =>
-  `post-cover-${url.split('/').pop()!.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+// CSS view-transition-name — use shared utility
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -35,14 +34,14 @@ function formatDate(dateString: string): string {
 
     <!-- Featured Post -->
     {featuredPost && (
-      <a href={featuredPost.url} class="featured-post animate-fade-in-up delay-100">
+      <a href={`/blog/${getPostSlug(featuredPost.id)}`} class="featured-post animate-fade-in-up delay-100">
         <div class="featured-image">
-          {featuredPost.frontmatter.image ? (
+          {featuredPost.data.image ? (
             <img 
-              src={featuredPost.frontmatter.image} 
-              alt={featuredPost.frontmatter.title} 
+              src={featuredPost.data.image} 
+              alt={featuredPost.data.title} 
               class="featured-img"
-              style={`view-transition-name: ${vtSlug(featuredPost.url)}`}
+              style={`view-transition-name: ${getVtSlug(featuredPost.id)}`}
             />
           ) : (
             <div class="image-placeholder">
@@ -55,14 +54,14 @@ function formatDate(dateString: string): string {
         </div>
         <div class="featured-content">
           <div class="post-meta">
-            <span class="post-category">{featuredPost.frontmatter.category}</span>
+            <span class="post-category">{featuredPost.data.category}</span>
             <span class="meta-divider">•</span>
-            <span class="post-date">{formatDate(featuredPost.frontmatter.date)}</span>
+            <span class="post-date">{formatDate(featuredPost.data.date)}</span>
             <span class="meta-divider">•</span>
-            <span class="post-read-time">{featuredPost.frontmatter.readTime} de lectura</span>
+            <span class="post-read-time">{featuredPost.data.readTime} de lectura</span>
           </div>
-          <h3 class="featured-title">{featuredPost.frontmatter.title}</h3>
-          <p class="featured-excerpt">{featuredPost.frontmatter.excerpt}</p>
+          <h3 class="featured-title">{featuredPost.data.title}</h3>
+          <p class="featured-excerpt">{featuredPost.data.excerpt}</p>
           <span class="read-more">
             Leer más
             <svg class="arrow-icon">
@@ -76,14 +75,14 @@ function formatDate(dateString: string): string {
     <!-- Other Posts Grid -->
     <div class="posts-grid animate-fade-in-up delay-200">
       {otherPosts.map((post) => (
-        <a href={post.url} class="post-card">
+        <a href={`/blog/${getPostSlug(post.id)}`} class="post-card">
           <div class="post-image">
-            {post.frontmatter.image ? (
+            {post.data.image ? (
               <img 
-                src={post.frontmatter.image} 
-                alt={post.frontmatter.title} 
+                src={post.data.image} 
+                alt={post.data.title} 
                 class="post-img"
-                style={`view-transition-name: ${vtSlug(post.url)}`}
+                style={`view-transition-name: ${getVtSlug(post.id)}`}
               />
             ) : (
               <div class="image-placeholder small">
@@ -95,14 +94,14 @@ function formatDate(dateString: string): string {
           </div>
           <div class="post-content">
             <div class="post-meta">
-              <span class="post-category">{post.frontmatter.category}</span>
+              <span class="post-category">{post.data.category}</span>
               <span class="meta-divider">•</span>
-              <span class="post-read-time">{post.frontmatter.readTime}</span>
+              <span class="post-read-time">{post.data.readTime}</span>
             </div>
-            <h3 class="post-title">{post.frontmatter.title}</h3>
-            <p class="post-excerpt">{post.frontmatter.excerpt}</p>
+            <h3 class="post-title">{post.data.title}</h3>
+            <p class="post-excerpt">{post.data.excerpt}</p>
             <div class="post-footer">
-              <span class="post-date">{formatDate(post.frontmatter.date)}</span>
+              <span class="post-date">{formatDate(post.data.date)}</span>
               <span class="read-more">
                 Leer más
                 <svg class="arrow-icon">
