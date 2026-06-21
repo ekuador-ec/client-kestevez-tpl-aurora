@@ -4,9 +4,6 @@ import SocialLinks from '@/components/SocialLinks.astro';
 
 const { personal, footer } = personaData;
 const currentYear = new Date().getFullYear();
-const copyrightText = footer.copyright.includes('{year}') 
-  ? footer.copyright.replace('{year}', currentYear.toString())
-  : footer.copyright.replace(/\b20\d{2}\b/, currentYear.toString());
 ---
 
 <footer class="footer">
@@ -21,7 +18,7 @@ const copyrightText = footer.copyright.includes('{year}')
             <span class="logo-accent">.</span>
           </a>
           <p class="footer-tagline">
-            Profesional en Comercio Exterior y Negocios Internacionales con más de {personal.yearsExperience} años de experiencia.
+            Profesional especializado con sólida trayectoria y más de {personal.yearsExperience} años de experiencia enfocados en resultados.
           </p>
           <!-- Social Links -->
           <SocialLinks variant="link" />
@@ -44,11 +41,11 @@ const copyrightText = footer.copyright.includes('{year}')
         <div class="footer-section">
           <h4 class="footer-title">Servicios</h4>
           <ul class="footer-links">
-            <li><a href="/#experiencia">Gestión de Importaciones</a></li>
-            <li><a href="/#experiencia">Procesos Aduaneros</a></li>
-            <li><a href="/#experiencia">Logística Internacional</a></li>
-            <li><a href="/#experiencia">Gestión de Proveedores</a></li>
-            <li><a href="/#experiencia">Reportes y KPIs</a></li>
+            <li><a href="/#experiencia">Gestión de Proyectos</a></li>
+            <li><a href="/#experiencia">Optimización de Procesos</a></li>
+            <li><a href="/#experiencia">Consultoría Estratégica</a></li>
+            <li><a href="/#experiencia">Gestión de Equipos</a></li>
+            <li><a href="/#experiencia">KPIs y Analítica</a></li>
           </ul>
         </div>
 
@@ -84,8 +81,8 @@ const copyrightText = footer.copyright.includes('{year}')
   <div class="footer-bottom">
     <div class="container">
       <div class="footer-bottom-content">
-        <p class="copyright" id="dynamic-copyright">
-          {copyrightText}
+        <p class="copyright">
+          &copy; <span id="current-year">{currentYear}</span> {footer.copyright}
         </p>
         <p class="designer-credit">
           {footer.designedBy} 
@@ -276,12 +273,3 @@ const copyrightText = footer.copyright.includes('{year}')
     text-decoration: underline;
   }
 </style>
-
-<script>
-  // Script para actualizar el año dinámicamente sin necesidad de reconstruir el sitio (SSG)
-  const copyrightEl = document.getElementById('dynamic-copyright');
-  if (copyrightEl) {
-    const currentYear = new Date().getFullYear().toString();
-    copyrightEl.innerHTML = copyrightEl.innerHTML.replace(/\b20\d{2}\b/, currentYear);
-  }
-</script>
