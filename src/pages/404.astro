@@ -1,0 +1,293 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import personaData from '@/data/persona.json';
+
+const { personal } = personaData;
+---
+
+<Layout 
+  title={`Página no encontrada | ${personal.name}`}
+  description="Lo sentimos, la página que buscas no existe o ha sido movida. Puedes volver al inicio, revisar el blog o ponerte en contacto conmigo."
+  activePage="404"
+>
+  <section class="error-page">
+    <div class="hero-grid-overlay"></div>
+    
+    <div class="container error-content animate-fade-in-up is-visible">
+      <!-- Big Decorative 404 code -->
+      <div class="error-code-container">
+        <h1 class="error-code">404</h1>
+        <div class="error-code-badge">Error</div>
+      </div>
+
+      <!-- Main Headline and description -->
+      <h2 class="error-title">¿Te has perdido en el camino?</h2>
+      
+      <p class="error-desc">
+        Ups, no encontramos la página que buscas. Quizás cambió de lugar o ya no está disponible. La buena noticia es que aún puedes seguir explorando y encontrar lo que necesitas.  
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="error-actions">
+        <button id="btnBack" class="btn btn-primary btn-lg btn-back">
+          <svg class="icon">
+            <use href="#icon-arrow-left" />
+          </svg>
+          Regresar
+        </button>
+        <a href="/" class="btn btn-secondary btn-lg">
+          Ir al Inicio
+        </a>
+      </div>
+
+      <!-- Quick Navigation Grid -->
+      <div class="error-links-grid">
+        <a href="/" class="error-grid-link">
+          <svg class="icon">
+            <use href="#icon-globe" />
+          </svg>
+          <span>Inicio</span>
+        </a>
+        <a href="/blog" class="error-grid-link">
+          <svg class="icon">
+            <use href="#icon-book" />
+          </svg>
+          <span>Ver Blog</span>
+        </a>
+        <a href="/contacto" class="error-grid-link">
+          <svg class="icon">
+            <use href="#icon-mailbox" />
+          </svg>
+          <span>Contacto</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .error-page {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-height) + var(--space-8)) var(--space-4) var(--space-16);
+    background: linear-gradient(
+      135deg,
+      var(--bg-gradient-start) 0%,
+      var(--bg-secondary) 60%,
+      var(--bg-gradient-end) 100%
+    );
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative background glows */
+  .error-page::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: clamp(300px, 40vw, 500px);
+    height: clamp(300px, 40vw, 500px);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-primary-100) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .error-page::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: clamp(300px, 40vw, 500px);
+    height: clamp(300px, 40vw, 500px);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-secondary-100) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  :global([data-theme="dark"]) .error-page::before {
+    background: radial-gradient(circle, var(--bg-primary-tint) 0%, transparent 70%);
+    opacity: 0.2;
+  }
+
+  :global([data-theme="dark"]) .error-page::after {
+    background: radial-gradient(circle, var(--bg-secondary-tint) 0%, transparent 70%);
+    opacity: 0.2;
+  }
+
+  .error-content {
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  /* Large glowing 404 */
+  .error-code-container {
+    position: relative;
+    margin-bottom: var(--space-1);
+  }
+
+  .error-code {
+    font-family: var(--font-heading);
+    font-size: clamp(7rem, 18vw, 11rem);
+    font-weight: var(--font-extrabold);
+    line-height: 0.9;
+    margin: 0;
+    background: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-secondary-500) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(13, 148, 136, 0.15));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Extra decorative badge over the 404 */
+  .error-code-badge {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: var(--font-bold);
+    color: var(--color-accent-700);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-accent-100);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-accent-200);
+    pointer-events: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  :global([data-theme="dark"]) .error-code-badge {
+    color: var(--color-accent-100);
+    background-color: rgba(132, 204, 22, 0.15);
+    border-color: rgba(132, 204, 22, 0.3);
+  }
+
+  .error-title {
+    font-family: var(--font-heading);
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .error-desc {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  /* Actions container */
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+    width: 100%;
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .error-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 500px;
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--border-light);
+    padding-top: var(--space-6);
+  }
+
+  .error-grid-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-2);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-soft-sm);
+  }
+
+  :global([data-theme="dark"]) .error-grid-link {
+    background: var(--bg-secondary);
+  }
+
+  .error-grid-link:hover {
+    border-color: var(--color-primary-300);
+    color: var(--color-primary-600);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft-md);
+  }
+
+  .error-grid-link .icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary-500);
+    transition: transform var(--transition-fast);
+  }
+
+  .error-grid-link:hover .icon {
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 520px) {
+    .error-links-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .error-grid-link {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-3);
+    }
+  }
+</style>
+
+<script>
+  function setupBackButton() {
+    const btnBack = document.getElementById('btnBack');
+    if (btnBack && !(btnBack as any).__bound) {
+      (btnBack as any).__bound = true;
+      btnBack.addEventListener('click', () => {
+        // If there's history to go back to, go back, else redirect to home
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '/';
+        }
+      });
+    }
+  }
+
+  // Setup on page load and inside View Transitions
+  setupBackButton();
+  document.addEventListener('astro:page-load', setupBackButton);
+</script>
