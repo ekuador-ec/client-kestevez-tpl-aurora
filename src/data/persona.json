@@ -1,138 +1,205 @@
 {
   "personal": {
-    "name": "Aureliano Buendia",
-    "age": 30,
-    "location": "Ciudad, País",
-    "title": "Título Profesional",
-    "phone": "+1 234 567 8900",
-    "email": "aurelianobuendia@email.com",
-    "whatsapp": "12345678900",
-    "yearsExperience": 5,
-    "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    "heroStatement": "Empoderando negocios a través de la innovación y la estrategia",
-    "profileImage": "https://i.postimg.cc/15WMmz8L/profile-demo-t01.webp",
-    "aboutImage": "https://i.postimg.cc/hPCMDGXk/about-me-demo-t01.webp",
-    "cvDownloadName": "CV_Aureliano_Buendia.pdf"
+    "name": "Karina Estefania Estévez Toapanta",
+    "age": 32,
+    "location": "Quito, Ecuador",
+    "title": "Ingeniera en Comercio Exterior y Negocios Internacionales",
+    "phone": "+593 984312148",
+    "email": "karinaestevezt@email.com",
+    "whatsapp": "593984312148",
+    "yearsExperience": 7,
+    "about": "Durante más de 7 años he desarrollado mi carrera en comercio exterior, importaciones y logística internacional, participando en la coordinación de operaciones, procesos aduaneros, abastecimiento, gestión de proveedores y compras públicas en Ecuador. Esta experiencia me ha permitido comprender los desafíos que enfrentan las empresas al gestionar su cadena de suministro y operaciones comerciales, aportando soluciones prácticas para optimizar procesos, garantizar el cumplimiento normativo y mejorar la eficiencia operativa. Me caracterizo por trabajar de manera organizada y colaborativa, promoviendo una gestión clara, eficiente y orientada a resultados.",
+    "profileImage": "/images/profile.webp",
+    "aboutImage": "/images/about_me.webp",
+    "cvDownloadName": "HV_Karina_Estévez.pdf"
   },
   "hero": {
-    "title": "Domina tu Área de",
-    "titleHighlight": "Especialización Profesional",
-    "description": "Accede a análisis, guías y contenido especializado sobre tu industria. Información práctica para profesionales, empresas y emprendedores.",
+    "title": "Aprende sobre Comercio Exterior y",
+    "titleHighlight": "domina los Procesos Aduaneros",
+    "description": "Accede a análisis, guías y contenido especializado sobre importación, exportación, normativa aduanera y logística internacional. Información práctica para profesionales, empresas y emprendedores.",
     "primaryButtonText": "Explorar contenido",
     "secondaryButtonText": "Trabajemos juntos",
-    "profileName": "Aureliano Buendia",
-    "profileTitle": "Especialista en tu Industria",
-    "profileDescription": "Optimización de procesos y gestión de proyectos estratégicos.",
+    "profileName": "Karina Estévez",
+    "profileTitle": "COMERCIO EXTERIOR & NEGOCIOS INTERNACIONALES",
+    "profileDescription": "Coordinación de operaciones internacionales y gestión de abastecimiento",
     "latestBlogPill": "Último en el blog",
     "featuredBlogPill": "Destacado",
     "readMoreText": "Leer artículo"
   },
   "social": {
     "linkedin": {
-      "url": "https://linkedin.com/in/aurelianobuendia",
+      "url": "https://linkedin.com/in/karinaestevez",
       "active": true
     },
     "twitter": {
-      "url": "https://twitter.com/aurelianobuendia",
-      "active": true
+      "url": "https://twitter.com/karinaestevez",
+      "active": false
     },
     "instagram": {
-      "url": "https://instagram.com/aurelianobuendia",
-      "active": true
+      "url": "https://instagram.com/karinaestevez",
+      "active": false
     },
     "facebook": {
-      "url": "https://facebook.com/aurelianobuendia",
-      "active": true
+      "url": "https://facebook.com/karinaestevez",
+      "active": false
     }
   },
   "experience": [
     {
       "id": 1,
-      "company": "Empresa A",
-      "position": "Rol Senior",
-      "period": "2020 - Presente",
-      "description": "Lideré un equipo de profesionales para alcanzar métricas clave y entregar proyectos a tiempo.",
+      "company": "INCOLOR",
+      "position": "Jefe de Logística y Servicio",
+      "period": "2023 - 2026",
+      "description": "Lideré la gestión operativa y administrativa del departamento de servicio técnico, coordinando equipos de trabajo, planificación de servicios, elaboración de propuestas comerciales y cumplimiento de objetivos presupuestarios. Fui responsable de la coordinación logística nacional e internacional, incluyendo procesos de importación, gestión de proveedores, agentes de aduana y transportistas. Además, participé en procesos de compras públicas para la oferta de servicios técnicos y soluciones especializadas de las diferentes marcas representadas por la empresa. Como parte de mis funciones, impulsé iniciativas de mejora continua orientadas a optimizar procesos, fortalecer la calidad del servicio y mejorar la experiencia de los clientes.",
       "achievements": [
-        "Aumento de ingresos en un 20%",
-        "Implementación de un nuevo sistema CRM",
-        "Reducción de costos en un 15%"
+        "Cumplimiento sostenido de los objetivos presupuestarios del departamento.",
+        "Reducción de los tiempos de entrega de reportes y mejora en la comunicación con clientes.",
+        "Implementación de evaluaciones de satisfacción con un 80% de aprobación de clientes",
+        "Optimización de procesos internos y fortalecimiento de la capacidad de respuesta del equipo"
       ]
     },
     {
       "id": 2,
-      "company": "Empresa B",
-      "position": "Rol Intermedio",
-      "period": "2017 - 2020",
-      "description": "Gestión de operaciones diarias y coordinación con equipos multifuncionales.",
+      "company": "INCOLOR",
+      "position": "ASISTENTE COMERCIAL E IMPORTACIONES",
+      "period": "2018 - 2023",
+      "description": "Gestioné procesos comerciales y de importación, participando en la elaboración de cotizaciones, negociación con proveedores, coordinación logística internacional y administración de órdenes de compra. También tuve a mi cargo la ejecución de procesos de compras públicas bajo diferentes modalidades de contratación, asegurando el cumplimiento de requisitos técnicos y comerciales. Mi rol requirió una coordinación constante entre proveedores, clientes y áreas internas para garantizar la correcta ejecución de las operaciones y la continuidad de los procesos de abastecimiento.",
       "achievements": [
-        "Manejo de más de 50 clientes por mes",
-        "Desarrollo de un nuevo proceso de inducción",
-        "Creación de un panel de seguimiento de rendimiento"
+        "Optimización del proceso de cotización y reducción de tiempos de respuesta.",
+        "Fortalecimiento de relaciones con proveedores y socios estratégicos.",
+        "Implementación de controles para el seguimiento y trazabilidad de órdenes de compra.",
+        "Mejora de la comunicación y coordinación entre áreas involucradas en las operaciones.",
+        "Promoción a una posición de liderazgo gracias a la contribución en la optimización de procesos comerciales y logísticos."
+      ]
+    },
+    {
+      "id": 3,
+      "company": "IMPOEX - FREIGHT FORWARDER",
+      "position": "COORDINADOR DE OPERACIONES LOGÍSTICAS",
+      "period": "2016 - 2018",
+      "description": "Participé en la gestión y coordinación de operaciones de importación y exportación, brindando soporte en procesos aduaneros, revisión documental, clasificación arancelaria y cumplimiento de normativas nacionales e internacionales. Mi trabajo estuvo enfocado en asegurar el correcto desarrollo de las operaciones de comercio exterior, manteniendo una comunicación constante con agentes aduaneros, transportistas y clientes para garantizar procesos eficientes y alineados con los requisitos regulatorios.",
+      "achievements": [
+        "Optimización de los tiempos de gestión aduanera mediante la estandarización de procesos.",
+        "Fortalecimiento del cumplimiento normativo y reducción de incidencias operativas.",
+        "Mejora de la trazabilidad y eficiencia en procesos de importación y exportación.",
+        "Consolidación de relaciones comerciales con clientes y aliados estratégicos."
       ]
     }
   ],
   "skills": [
     {
-      "category": "Habilidades Principales",
-      "items": ["Habilidad 1", "Habilidad 2", "Habilidad 3", "Habilidad 4", "Habilidad 5"]
+      "category": "Logística y Cadena de Suministro",
+      "items": ["Gestión de transporte internacional", "Coordinación de Logistica Empresarial", "Control de inventarios", "Optimización de rutas", "Incoterms", "Gestión de almacenes"]
     },
     {
-      "category": "Herramientas",
-      "items": ["Herramienta A", "Herramienta B", "Herramienta C", "Herramienta D"]
+      "category": "Procesos Aduaneros",
+      "items": ["Trámites de importación", "Trámites de exportación", "Regímenes aduaneros", "Valoración aduanera", "Clasificación arancelaria"]
+    },
+    {
+      "category": "Gestión y Negociación",
+      "items": ["Negociación con proveedores", "Atención al cliente B2B", "Gestión de proyectos", "Manejo de conflictos", "Team leadership"]
+    },
+    {
+      "category": "Herramientas y Sistemas",
+      "items": ["Compras Públicas (SERCOP)","Sistemas ECUAPASS", "Microsoft 365 (Word, Excel, PowerPoint, Outlook)", "Google Workspace", "HubSport CRM"]
     },
     {
       "category": "Idiomas",
-      "items": ["Español (Nativo)", "Inglés (Intermedio)"]
+      "items": ["Español (nativo)", "Inglés (intermedio - B1)"]
     }
   ],
   "education": [
     {
-      "degree": "Licenciatura en Área Específica",
-      "institution": "Nombre de la Universidad",
-      "year": "2017",
-      "additional": "Graduado con Honores"
+      "degree": "Ingeniería en Comercio Exterior y Negocios Internacionales",
+      "institution": "Universidad de las Fuerzas Armadas - ESPE",
+      "year": "2018",
+      "additional": "Título de Tercer Nivel"
+    },
+    {
+      "degree": "Bachillerato en Contabilidad",
+      "institution": "Unidad Educativa Técnico Humanístico Quito",
+      "year": "2012",
+      "additional": "Contabilidad General, Auditoría y Finanzas"
     }
   ],
   "blog": {
-    "title": "Perspectivas Profesionales",
-    "description": "Artículos sobre tendencias de la industria, consejos profesionales y perspectivas."
+    "title": "Insights de Comercio Exterior",
+    "description": "Artículos sobre normativas aduaneras, logística internacional y consejos prácticos para empresas que operan en el comercio global."
   },
+  "blogPosts": [
+    {
+      "id": 1,
+      "slug": "nuevas-reglamentaciones-aduaneras-ecuador-2024",
+      "title": "Nuevas Reglamentaciones Aduaneras en Ecuador: Lo que Debes Saber para 2024",
+      "excerpt": "Un análisis detallado de los cambios normativos que afectarán las operaciones de importación y exportación en el Ecuador durante el presente año.",
+      "date": "2024-03-15",
+      "readTime": "8 min",
+      "category": "Normativa Aduanera",
+      "featured": true,
+      "image": "/images/blog/blog-post-1.jpg"
+    },
+    {
+      "id": 2,
+      "slug": "optimizacion-cadena-suministro-pymes",
+      "title": "5 Estrategias para Optimizar tu Cadena de Suministro como PYME",
+      "excerpt": "Descubre cómo las pequeñas y medianas empresas pueden competir con grandes corporaciones implementando estrategias inteligentes de logística.",
+      "date": "2024-02-28",
+      "readTime": "6 min",
+      "category": "Logística",
+      "featured": false,
+      "image": "/images/blog/blog-post-2.jpg"
+    }
+  ],
   "contact": {
-    "headline": "¿Necesitas ayuda con tu próximo proyecto?",
-    "subheadline": "Contáctame y hablemos sobre cómo podemos trabajar juntos.",
-    "formTitle": "Enviar un Mensaje",
-    "formDescription": "Completa el formulario y me pondré en contacto contigo lo antes posible.",
-    "whatsappCta": "Envíame un mensaje por WhatsApp",
-    "alternativeContact": "O contáctame directamente:"
+    "headline": "¿Necesitas ayuda con tu operación de Comercio Exterior?",
+    "subheadline": "Contáctame y conversemos sobre cómo puedo contribuir al éxito de tu empresa.",
+    "formTitle": "Envíame un mensaje",
+    "formDescription": "Completa el formulario y me pondré en contacto contigo a la brevedad posible.",
+    "whatsappCta": "Escríbeme por WhatsApp",
+    "alternativeContact": "O también puedes escribirme directamente:"
   },
   "footer": {
-    "copyright": "Aureliano Buendia. Todos los derechos reservados.",
-    "designedBy": "Diseñado y desarrollado por",
-    "designerUrl": "https://example.com",
-    "designerName": ""
+    "copyright": "Karina Estefania Estévez Toapanta. Todos los derechos reservados.",
+    "designedBy": "Diseño y desarrollo por",
+    "designerUrl": "https://ekuador.site",
+    "designerName": "ekuador.site"
   },
   "site": {
-    "name": "Aureliano Buendia",
-    "description": "Portafolio Profesional y Blog",
-    "url": "https://aurelianobuendia.com"
+    "name": "Karina Estévez - Comercio Exterior",
+    "description": "Profesional en Comercio Exterior y Negocios Internacionales | Logística Internacional | Procesos Aduaneros",
+    "url": "https://karinaestevez.com"
   },
   "whatsappWidget": {
     "position": "right",
     "headerTitle": "Inicia una Conversación",
-    "headerSubtitle": "Haz clic en uno de nuestros representantes para chatear por WhatsApp",
-    "responseTimeText": "El equipo suele responder en unos minutos",
+    "headerSubtitle": "Haz clic en uno de los canales disponibles para hablar por WhatsApp",
+    "responseTimeText": "Recibiras tu respuesta en unos minutos",
     "channels": [
       {
-        "id": "chat-with-me",
-        "name": "Aureliano Buendia",
-        "description": "Hablemos de tu proyecto o cualquier pregunta que tengas.",
-        "phone": "12345678900",
+        "id": "colaboracion",
+        "name": "Trabajemos Juntos",
+        "description": "¿Buscas experiencia en comercio exterior, logística o compras públicas? Conversemos.",
+        "phone": "593984312148",
         "avatar": "/images/profile.webp",
-        "message": "¡Hola Aureliano! 👋 Quería consultar sobre...",
+        "message": "¡Hola Karina! Me gustaría conversar sobre una oportunidad de colaboración profesional.",
         "schedule": {
           "timezone": "America/Guayaquil",
           "weekdays": { "start": "09:00", "end": "17:00" },
           "saturday": null,
+          "sunday": null
+        }
+      },
+      {
+        "id": "asesoria",
+        "name": "Asesoría en Comercio Exterior",
+        "description": "Resuelve dudas sobre importaciones, exportaciones, procesos aduaneros y logística internacional.",
+        "phone": "593984312148",
+        "avatar": "/images/about_me.webp",
+        "message": "¡Hola Karina! Me gustaría recibir asesoría sobre un proceso de comercio exterior.",
+        "schedule": {
+          "timezone": "America/Guayaquil",
+          "weekdays": { "start": "09:00", "end": "17:00" },
+          "saturday": { "start": "09:00", "end": "13:00" },
           "sunday": null
         }
       }
